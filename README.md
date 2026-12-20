@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## Can nearly uniform queries evade a retrieval lower bound?
 
+[Finite rank bounds in Lean](DETERMINANT.md) connect a register's scale and modulus to the number of products required under bounded query weights or a low-rank mask.
+
 **Yes.** Both marginals can be uniform and the maximum query probability $(1+o(1))/d^2$, yet one crossed bank of width $d^{1+o(1)}$ is exact on the support. Giving every query positive mass still permits loss tending to zero. This answers the pointwise-probability question in [Feng, Section 20.1](https://arxiv.org/pdf/2612.21913#page=133). [Counterexample and sharp favorable-law precision exponent](INDUCED.md) · [Regular construction in Lean](TensorCuts/Torus.lean) · [Finite checks](test_induced.py)
 
 ```sh

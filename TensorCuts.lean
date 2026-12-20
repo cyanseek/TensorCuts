@@ -31,3 +31,9 @@ public import TensorCuts.Torus
 public import TensorCuts.Parity
 public import TensorCuts.Screen
 public import TensorCuts.LiftCert
+
+public import TensorCuts.Minor
+public import TensorCuts.Divisible
+public import TensorCuts.Volume
+public import TensorCuts.TwoErrors
+public import TensorCuts.QueryBound

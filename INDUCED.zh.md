@@ -147,4 +147,4 @@ python fold_induced.py --sparse
 * [Shell.lean](TensorCuts/Shell.lean) 构造整数代表、贪心分色和中点编码。对宽度为 $R$ 的整数带，使用上界 $3^t d(1+\sum_a c_a)^R$。至多 $R$ 次修改，每次改变一个坐标或什么都不做，可以覆盖整个近邻球。此上界也给出所需指数。
 * [Torus.lean](TensorCuts/Torus.lean) 用两份输入交换一个坐标证明有限方差界。定理 `TensorCuts.Induced.regular_lookup` 给出度数为 $r$ 的正则集，满足 $(d-r)w^2\le td c^4$。构造使用 $R\le2w$，支持内损失为零，任意一行损失至多 $d+1$。适用于各坐标大小为正的乘积字母表、统一的坐标大小上限 $c$ 和任意实数 $w\ge0$。[公理检查](Audit.lean)列出核验项。
 
-渐近参数选择、公共宽度下界、混合分布估计和短间距特化为书面证明。反例本身不依赖一般张量下界。结论涉及固定双线性模型下的查询分布，不给出训练模型的速度或存储保证，也不主张首创。
+[公共宽度下界](DETERMINANT.zh.md)所需的有限加权不等式已在 [QueryBound.lean](TensorCuts/QueryBound.lean) 中形式化。渐近参数选择及取极限、混合分布估计和短间距特化为书面证明。反例本身不依赖一般张量下界。结论涉及固定双线性模型下的查询分布，不给出训练模型的速度或存储保证，也不主张首创。
