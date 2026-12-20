@@ -4,6 +4,10 @@
 
 Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
 
+## What is one missing split worth?
+
+For three fields the sharp common width exponent rises from $\sqrt3$ to $2$ when one of four splits is dropped. At total width $\lfloor d^{9/5}\rfloor$, all four allow exact integer lookup for large $d$. With any three the best relative error tends to one for bounded $b/q$. See the [unequal budgets and price proof](MULTICUT.md), including prior results and the external theorems used. A [single table passes all raw submatrix rank tests](RANKTESTS.md) at width $d$ per surviving bank.
+
 ## When can an exact crossed lookup save its first product?
 
 [Exact widths through length 32](PATHS.md) for every positive integral ratio $q/b$ follow from a cut bound and 2,008 supplemental paths. [Verify all 528 cases](verify_paths.py).
