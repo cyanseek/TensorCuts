@@ -14,6 +14,14 @@ python coordination.py 4 3 2 1 --signals 2 --agents 3
 
 [Worst relative agreement](TensorCuts/Signals.lean) reduces exactly to scheduling on identical machines, even for unequal conditional strategies. [Derivation, mean optimum and equality cases](COORDINATION.md) includes the written proof and the scope of formal verification.
 
+### Fixed public bits
+
+If the shared signal must be **uniform**, arithmetic restrictions change the answer. With five uniform actions, three agents, and three fair public bits, the best worst-action conditional agreement is 563/800. [Exact formula and general threshold test](UNIFORM.md) · [Lean converse](TensorCuts/Uniform.lean)
+
+```sh
+python uniform_signal.py --labels 5 --signals 8 --agents 3 --rows
+```
+
 ### Coordinate a block of actions
 
 [Path scheduling and cycle criterion](BLOCKS.md) covers dependent actions from a finite-state model and independent choices with unequal probabilities. The sampler preserves each agent's full path law. For the 64-step example it schedules $2^{64}$ words with 65 distinct weights and 66 bands of signal IDs.

@@ -21,3 +21,11 @@ import TensorCuts
 #print axioms TensorCuts.Signals.tensor_agreement
 #print axioms TensorCuts.Signals.iid_agreement
 #print axioms TensorCuts.Signals.collision_ratio_lt_one
+
+#print axioms TensorCuts.Signals.power_tangent_strict
+#print axioms TensorCuts.Signals.concentrated_rows
+#print axioms TensorCuts.Signals.packing_of_selections
+#print axioms TensorCuts.Signals.symLaw_total
+#print axioms TensorCuts.Signals.symLaw_dominates
+#print axioms TensorCuts.Signals.equiprobable_packing
+#print axioms TensorCuts.Signals.uniform_upper
