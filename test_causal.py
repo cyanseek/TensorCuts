@@ -76,7 +76,7 @@ class CausalTests(unittest.TestCase):
                 if r <= 2:
                     self.assertEqual(lower, upper)
                 if d <= 12:
-                    _, plan = design(d, 1, 2*r)
+                    _, plan = design(d, 1, 2*r, formula_only=True)
                     self.assertEqual(plan.width, upper)
                     self.assertTrue(verify(triangular(d), 1, 2*r, plan))
 

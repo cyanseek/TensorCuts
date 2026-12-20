@@ -57,6 +57,8 @@ The earlier interblock edges of this list have equal residues, unlike the old st
 
 ## Reproduce
 
+For every integral ratio $q/b$ with $b>0$, the [finite certificate table](PATHS.md) also reaches the cut bound for all lengths through 32.
+
 ```sh
 python causal.py --d 16 --b 1 --q 2
 python causal.py --d 16 --b 3 --q 3

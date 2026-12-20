@@ -30,7 +30,7 @@ We pack edge-disjoint increasing paths of $2s-1$ edges. Each saves one product b
 
 There are $au+\max(0,h+u-s)$ extra paths. This proves the lower bound on savings. All factors can be constructed by the sparse integer procedure in [first_saving.py](first_saving.py).
 
-For $d=16,b=1,q=4$, the 136 queries need exactly 123 products. For $d=25,b=1,q=6$ the construction uses 308 and the lower bound is 307. The displayed family alone leaves a one-product gap here.
+For $d=16,b=1,q=4$, the 136 queries need exactly 123 products. For $d=25,b=1,q=6$ the construction uses 308 and the lower bound is 307. [An independent 18-path certificate](PATHS.md) attains 307.
 
 ```sh
 python causal.py --d 16 --b 1 --q 4

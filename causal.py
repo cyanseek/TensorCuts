@@ -1,6 +1,8 @@
 """Exact crossed-bank designs for triangular masks and general bit lower bounds."""
 
 from argparse import ArgumentParser
+import json
+from pathlib import Path
 from itertools import combinations
 from math import comb
 
@@ -104,7 +106,30 @@ def staggered(d, r):
             yield _chain(nodes)
 
 
-def design(d, b, q):
+def certificate(d, ratio, bound, data):
+    """Check increasing paths for one case independently of the search."""
+    nodes = data.get(f"{d},{ratio}")
+    if nodes is None:
+        return []
+    if type(nodes) is not list or len(nodes) != comb(d+1, 2)-bound:
+        raise ValueError("incorrect number of paths")
+    used = set()
+    for path in nodes:
+        if (type(path) is not list or len(path) != ratio+2
+                or any(type(x) is not int or not 0 <= x <= d for x in path)):
+            raise ValueError("bad path length or endpoint")
+        for x, y in zip(path, path[1:]):
+            if x >= y or (x, y) in used:
+                raise ValueError("non-increasing path or shared edge")
+            used.add((x, y))
+    return [_chain(path) for path in nodes]
+
+
+def path_data():
+    return json.loads(Path(__file__).with_name("paths.json").read_text(encoding="ascii"))
+
+
+def design(d, b, q, *, formula_only=False):
     """Return the lower bound and a witness. No optimality claim if they differ."""
     bound = max(lower_details(d, b, q)[0], (d+1)**2//4)
     mask = triangular(d)
@@ -120,6 +145,12 @@ def design(d, b, q):
             candidates.append(("staggered", list(staggered(d, r))))
         candidates.append(("consecutive", [_chain(list(range(span+2)))]))
     name, chosen = max(candidates, key=lambda x: len(x[1]), default=("direct", []))
+    if (not formula_only and b and q % b == 0 and d <= 32
+            and singletons-len(chosen) > bound):
+        chosen = certificate(d, q//b, bound, path_data())
+        if not chosen:
+            raise ValueError("missing finite path certificate")
+        name = "certified paths"
     plan = assemble(mask, b, [(c, b) for c in chosen], name)
     if not bound <= plan.width <= singletons:
         raise ArithmeticError("inconsistent width bounds")
@@ -134,9 +165,11 @@ def main():
     parser.add_argument("--d", type=int, default=15)
     parser.add_argument("--b", type=int, default=1)
     parser.add_argument("--q", type=int, default=2)
+    parser.add_argument("--formula-only", action="store_true",
+                        help="omit the optional precomputed path certificates")
     a = parser.parse_args()
     try:
-        bound, plan = design(a.d, a.b, a.q)
+        bound, plan = design(a.d, a.b, a.q, formula_only=a.formula_only)
     except ValueError as exc:
         parser.error(str(exc))
     if not verify(triangular(a.d), a.b, a.q, plan):

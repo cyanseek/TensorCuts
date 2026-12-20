@@ -57,6 +57,8 @@ $$
 
 ## 复查
 
+当 $b>0$、$q/b$ 为正整数时，[有限证书表](PATHS.zh.md)还覆盖了长度不超过 32 的全部情形，均达到切点下界。
+
 ```sh
 python causal.py --d 16 --b 1 --q 2
 python causal.py --d 16 --b 3 --q 3

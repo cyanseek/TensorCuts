@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## When can an exact crossed lookup save its first product?
 
+[Exact widths through length 32](PATHS.md) for every positive integral ratio $q/b$ follow from a cut bound and 2,008 supplemental paths. [Verify all 528 cases](verify_paths.py).
+
 [Exact widths for causal queries](CAUSAL.md) cover every length for $q\le b$ or $q=2b$. An [extension to all even ratios](STAGGERED.md) gives exact widths also at $q=4b$. At length 16 the 136 supported queries need exactly 72, 104 or 123 products in these three regimes. [Lean proofs](TensorCuts/Causal.lean) · [Check a design](causal.py)
 
 On a causal mask of length $d$, saving even one product is possible **exactly when** $b(d-1)\ge q$. All rectangular masks admit a [complete first-saving test](FIRST.md). [Lean proof](TensorCuts/Nested.lean) · [Construct actual factors](first_saving.py)
