@@ -12,3 +12,12 @@ import TensorCuts
 #print axioms TensorCuts.Signals.grouped_valid
 #print axioms TensorCuts.Signals.grouped_diagonal
 #print axioms TensorCuts.Signals.agreement_iff_packing
+
+#print axioms TensorCuts.Signals.exists_lpt
+#print axioms TensorCuts.Signals.LPT.bound
+#print axioms TensorCuts.Signals.LPT.relative
+#print axioms TensorCuts.Signals.agreement_of_squares
+#print axioms TensorCuts.Signals.baseline_of_agreement
+#print axioms TensorCuts.Signals.tensor_agreement
+#print axioms TensorCuts.Signals.iid_agreement
+#print axioms TensorCuts.Signals.collision_ratio_lt_one

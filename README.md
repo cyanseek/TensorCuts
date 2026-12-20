@@ -14,6 +14,17 @@ python coordination.py 4 3 2 1 --signals 2 --agents 3
 
 [Worst relative agreement](TensorCuts/Signals.lean) reduces exactly to scheduling on identical machines, even for unequal conditional strategies. [Derivation, mean optimum and equality cases](COORDINATION.md) includes the written proof and the scope of formal verification.
 
+### Coordinate a block of actions
+
+[Path scheduling and cycle criterion](BLOCKS.md) covers dependent actions from a finite-state model and independent choices with unequal probabilities. The sampler preserves each agent's full path law. For the 64-step example it schedules $2^{64}$ words with 65 distinct weights and 66 bands of signal IDs.
+
+```sh
+python blocks.py --iid 3 2 --length 64 --signals 157877403574267
+python blocks.py --source equal-cycles.json --length 40 --signals 879609302220
+```
+
+The [schedule bound](TensorCuts/Balance.lean) and [product guarantee](TensorCuts/Product.lean) are checked in Lean. The cycle criterion and compact algorithm have written proofs and executable tests.
+
 ## Quantized reconstruction
 
 **Can a bank of wrapping integer registers retain enough information to reconstruct a quantized signal?** Count the states that remain when some input bits are fixed. A register can lose several bits at once when its surviving coefficients share a power of two.

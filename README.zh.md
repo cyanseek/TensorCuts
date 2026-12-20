@@ -14,6 +14,17 @@ python coordination.py 4 3 2 1 --signals 2 --agents 3
 
 即便各人可以采用不同的条件策略，[最低相对提升的最优化](TensorCuts/Signals.lean)也精确等价于相同机器上的负载调度。[完整推导与验证范围](COORDINATION.zh.md)还给出总同步率上限和所有三人及以上最优策略的形状。
 
+### 一次协调多轮动作
+
+[跨轮调度与回路判据](BLOCKS.zh.md)适用于有限状态模型下相互依赖的动作，也适用于不等概率的独立选择。抽样保持每人整条路径的分布。64 步示例用 65 种权重和 66 个连续信号区间表示 $2^{64}$ 条路径的调度。
+
+```sh
+python blocks.py --iid 3 2 --length 64 --signals 157877403574267
+python blocks.py --source equal-cycles.json --length 40 --signals 879609302220
+```
+
+[调度上界](TensorCuts/Balance.lean)和[乘积分布保证](TensorCuts/Product.lean)已用 Lean 证明。回路判据和压缩算法有书面证明与可运行的测试。
+
 ## 量化输入的重建
 
 **整数寄存器的总位数够用，为什么还会丢信息？** 当输入按不同步长取值时，寄存器可能有好几位始终不变。这个工具能找出这样的输入集合，证明某些寄存器布局无论配什么解码器都达不到目标。
