@@ -4,6 +4,14 @@
 
 Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
 
+## Can nearly uniform queries evade a retrieval lower bound?
+
+**Yes.** Both marginals can be uniform and the maximum query probability $(1+o(1))/d^2$, yet one crossed bank of width $d^{1+o(1)}$ is exact on the support. Giving every query positive mass still permits loss tending to zero. This answers the pointwise-probability question in [Feng, Section 20.1](https://arxiv.org/pdf/2612.21913#page=133). [Counterexample and matching exponent](INDUCED.md) · [Checks](test_induced.py)
+
+```sh
+python induced.py
+```
+
 ## Precision for two-bank modular lookup
 
 With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.214214$ suffices** as the precision exponent, down from the $0.8$ construction listed in [Feng, §20.1](https://arxiv.org/pdf/2612.21913#page=133). Even the worst query's absolute sum error vanishes. The minimum exponent remains open. [Proof and unequal widths](PRECISION.md) · [Finite transformation in Lean](TensorCuts/Banks.lean) · [Exact finite checks](test_fold.py)
