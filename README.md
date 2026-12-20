@@ -1,6 +1,20 @@
 # TensorCuts
 
-[中文说明](README.zh.md) · [Proof and scope](PROOF.md) · [Lean statements](Audit.lean)
+[中文说明](README.zh.md) · [Register bound](PROOF.md) · [Coordination](COORDINATION.md) · [Lean audit](Audit.lean)
+
+Finite limits on what several outputs can share. Each problem has a mathematical specification, a Python example using only the standard library, and statements checked in Lean.
+
+## Coordination with limited shared randomness
+
+**How can several agents agree while keeping the prescribed frequency of every action?** With three agents, action weights 4, 3, 2, 1 and two shared signal values, the best total agreement is 50%. A different strategy raises the rarest action's conditional agreement from 1/36 to 1/25 while total agreement drops to 40%.
+
+```sh
+python coordination.py 4 3 2 1 --signals 2 --agents 3
+```
+
+[Worst relative agreement](TensorCuts/Signals.lean) reduces exactly to scheduling on identical machines, even for unequal conditional strategies. [Derivation, mean optimum and equality cases](COORDINATION.md) includes the written proof and the scope of formal verification.
+
+## Quantized reconstruction
 
 **Can a bank of wrapping integer registers retain enough information to reconstruct a quantized signal?** Count the states that remain when some input bits are fixed. A register can lose several bits at once when its surviving coefficients share a power of two.
 
@@ -13,7 +27,7 @@ z₁ = (2x + y) mod 8
 
 The bank advertises 16 states for 16 input pairs. But for even y, the first register is constant and the second is even. Eight inputs compete for four states. This excludes **every decoder** for the output specification below. Widening just the first register to two bits suffices. [Both claims in Lean](TensorCuts/Repair.lean).
 
-## Check a design
+### Check a design
 
 Python 3.10 or later, standard library only.
 
