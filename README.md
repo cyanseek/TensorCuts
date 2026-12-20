@@ -14,6 +14,14 @@ python retrieval.py
 
 [Exact model and proof](RETRIEVAL.md) · [Lean from softmax to 17/32](TensorCuts/Attention.lean) · [Extra information needed](TensorCuts/Side.lean)
 
+### How many shifts recover every field?
+
+Count one-word right shifts. Masking, left shifts and all low-prefix-preserving operations are free. **Four shifts are necessary and sufficient** for lossless packing in the example above. Three can recover the whole table on at most 1/16 of uniform inputs. [General formula and certificates](ROUTING.md) · [Lean optimum over nonlinear programs](TensorCuts/Greedy.lean)
+
+```sh
+python routing.py nibbles.json --values 6 30 47 50 64 99 170 255
+```
+
 ## Coordination with limited shared randomness
 
 **How can several agents agree while keeping the prescribed frequency of every action?** With three agents, action weights 4, 3, 2, 1 and two shared signal values, the best total agreement is 50%. A different strategy raises the rarest action's conditional agreement from 1/36 to 1/25 while total agreement drops to 40%.

@@ -14,6 +14,14 @@ python retrieval.py
 
 [模型与完整证明](RETRIEVAL.zh.md) · [从 softmax 到 17/32 的 Lean 证明](TensorCuts/Attention.lean) · [所需额外信息](TensorCuts/Side.lean)
 
+### 无损装下所有高位要几次右移？
+
+只计单字右移，掩码、左移及保持低位相等的操作都免费。上例中**至少四次，四次就够**。只用三次时，均匀输入整张表全对的概率至多 1/16。[一般公式与证书](ROUTING.zh.md) · [任意非线性程序的 Lean 最优性证明](TensorCuts/Greedy.lean)
+
+```sh
+python routing.py nibbles.json --values 6 30 47 50 64 99 170 255
+```
+
 ## 共享信号与多方同步
 
 **既要保持每个动作的出现频率，又希望几个决策者同步，能做到多好？** 三人、动作权重 4、3、2、1、两种共享信号时，总同步率最高为 50%。换一种分组能让最稀有动作的条件同步率从 1/36 增至 1/25，总同步率则降至 40%。

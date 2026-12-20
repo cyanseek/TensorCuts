@@ -47,3 +47,16 @@ import TensorCuts
 #print axioms TensorCuts.Retrieval.attention_hits
 #print axioms TensorCuts.Retrieval.binary_gap
 #print axioms TensorCuts.Retrieval.eight_bytes
+
+#print axioms TensorCuts.Routing.initial_bound
+#print axioms TensorCuts.Routing.step_bound
+#print axioms TensorCuts.Routing.runs_bound
+#print axioms TensorCuts.Routing.success_le
+#print axioms TensorCuts.Routing.greedy_block
+#print axioms TensorCuts.Routing.greedy_schedule
+#print axioms TensorCuts.Routing.direct_reader
+#print axioms TensorCuts.Routing.optimal
+#print axioms TensorCuts.Routing.ordered_pack
+#print axioms TensorCuts.Routing.nibble_capacity
+#print axioms TensorCuts.Routing.order_sensitive
+#print axioms TensorCuts.Routing.nibble_perfect
