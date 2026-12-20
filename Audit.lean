@@ -60,3 +60,19 @@ import TensorCuts
 #print axioms TensorCuts.Routing.nibble_capacity
 #print axioms TensorCuts.Routing.order_sensitive
 #print axioms TensorCuts.Routing.nibble_perfect
+
+#print axioms TensorCuts.Routing.block_lower
+#print axioms TensorCuts.Routing.block_upper
+#print axioms TensorCuts.Routing.block_dual
+#print axioms TensorCuts.Routing.shift_cross
+#print axioms TensorCuts.Routing.store_cross
+#print axioms TensorCuts.Routing.field_count
+#print axioms TensorCuts.Routing.retained_upper
+#print axioms TensorCuts.Routing.scan_certificate
+#print axioms TensorCuts.Routing.retained_lower
+#print axioms TensorCuts.Routing.mixed_capacity
+#print axioms TensorCuts.Routing.lossless_iff
+#print axioms TensorCuts.Routing.capacity_side
+#print axioms TensorCuts.Routing.perfect_iff
+#print axioms TensorCuts.Routing.shift_budget
+#print axioms TensorCuts.Routing.byte_budget

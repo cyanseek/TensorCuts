@@ -114,6 +114,38 @@ Apply this twice with $(D,M)=(\ell,m)$ and $(t,n-m)$. Total loss is at most $mx+
 
 **Minimum budget.** With $k$ unrestricted side bits, full recovery requires $nt\le mB+k$. Under that condition define $D=(nt-mt-k)_+$. For $0<t<B$ the minimum number of right shifts is $\lceil D/\min(t,\ell)\rceil$ and the minimum total distance is $D$. Both are attained together by taking full chunks of size $\min(t,\ell)$ and a last remainder if needed. At $t=0$ or $t=B$ the capacity condition alone suffices and no shift is needed.
 
+### A shorter proof used in Lean
+
+For clarity about the formalization, here is a second proof of the moving-cut lower bound. Write $i=h_0$, $j=h_S$, $K=\min(j,B-i)$, $g=\sum g_a$ and $r$ for the total number of crossings. Consider any path with these endpoints. For either $D=\ell$ or $D=t$, let $M$ count the steps whose toll is at least $K$. Then
+
+$$
+MK\le r,\qquad g\le r+M(D-K)_++(i-j).
+$$
+
+Each counted step loses at most $(D-K)_+$. For an uncounted step the loss is at most its threshold drop, by the toll formula. Indeed the two local endpoint widths are at least $K$ and $B-d_a\ge g_a$. The drops telescope. These are the [charge inequalities](TensorCuts/Mixed.lean).
+
+Suppose $0<m<n$, since an empty store or direct copying settles the other cases. Use $x=(\ell-j)_+$ and $y=(i-\ell)_+$ as above, so $i-j\le x+y$.
+
+* If $K=j$, take $D=\ell$. For $M\ge m$, the crossings cover $mj$ and the final slots contribute $m(B-j)$, totaling at least $mB$. Otherwise $g-r\le (m-1)x+x+y\le mx+(n-m)y$.
+* If $K=B-i$, take $D=t$. For $M\ge n-m$, crossings cover $(n-m)(B-i)$. Together with the endpoint bound $mt+mx+(n-m)y$ this reaches $nt$. Otherwise $g-r\le(n-m-1)y+x+y\le mx+(n-m)y$.
+
+In either remaining case the endpoint bound gives total cost at least $mt+g$. These alternatives prove the minimum formula.
+
+Write $s$ for a limit on the number of instructions and $L$ for a limit on total distance. [`shift_budget`](TensorCuts/ShiftBudget.lean) proves that **some lossless program fits both limits** exactly when
+
+$$
+nt\le mB+k,\qquad
+nt\le mt+k+L,\qquad
+nt\le mt+k+s\min(t,\ell).
+$$
+
+[`byte_budget`](TensorCuts/ShiftBudget.lean) specializes this to the original eight bytes with no side bits. The feasible region is exactly $s\ge4$ and $L\ge16$. With three side bits, four instructions still suffice and are necessary, but total distance drops to 13.
+
+```python
+from routing import high_shifts
+assert high_shifts(8, 4, 8, 4, side_bits=3) == [4, 4, 4, 1]
+```
+
 ## Run and verify
 
 ```sh
@@ -126,10 +158,10 @@ python -m unittest test_routing
 
 [Example input](nibbles.json) uses ordinary integer masks for `wanted` and `writable`. A gate is a nonnegative shift distance or an array mapping each source position to its destination, with `null` for a dropped bit. A certificate contains the thresholds, the paths `[source, hops, target]` and the source bits sent via the side message. An endpoint is `[word, position]` and a hop is `[operation, source_position, destination_position]`, all zero-based. The example returns the masked bytes `[0,16,32,48,64,96,160,240]`. Two optimal encodings may use different physical layouts.
 
-[Tests](test_routing.py) compare the online algorithm, integral flow, threshold DP and exhaustive threshold search on 2,480 small instances. They check the mixed-distance formula on 32,725 instances, try malformed certificates, and exhaust the inputs of small encoders. The Python default keeps stacks by level and a bit mask of occupied levels. After reading the masks, the forward and reverse scans take $O(U+C+SB)$ operations when a $B$-bit mask and a highest-set-bit query cost one operation. Python big integers have width-dependent costs.
+[Tests](test_routing.py) compare the online algorithm, integral flow, threshold DP and exhaustive threshold search on 2,480 small instances. They check the mixed-distance formula on 32,725 instances, compare 2,688 joint budgets with exhaustive short schedules, try malformed certificates, and exhaust the inputs of small encoders. The Python default keeps stacks by level and a bit mask of occupied levels. After reading the masks, the forward and reverse scans take $O(U+C+SB)$ operations when a $B$-bit mask and a highest-set-bit query cost one operation. Python big integers have width-dependent costs.
 
 ## Verification scope and context
 
-[Routing.lean](TensorCuts/Routing.lean) proves the upper bound for all programs in the finite-alphabet model. [Greedy.lean](TensorCuts/Greedy.lean) constructs a legal simultaneous program and proves equality. [Packing.lean](TensorCuts/Packing.lean) builds the shift and store blocks and checks the nibble and order examples in the kernel. The threshold formulation, mixed-distance closed form, translation to physical masked operations and Python implementation are justified above and tested separately. [Audit](Audit.lean).
+[Routing.lean](TensorCuts/Routing.lean) proves the upper bound for all programs in the finite-alphabet model. [Greedy.lean](TensorCuts/Greedy.lean) constructs a legal simultaneous program and proves equality. [Packing.lean](TensorCuts/Packing.lean) builds the shift and store blocks and checks the nibble and order examples in the kernel. [Threshold.lean](TensorCuts/Threshold.lean) proves the dual for one simultaneous operation. [ShiftCount.lean](TensorCuts/ShiftCount.lean), [Mixed.lean](TensorCuts/Mixed.lean) and [ShiftBudget.lean](TensorCuts/ShiftBudget.lean) prove the mixed-distance closed form for logical shifts, the side-bit criterion and the joint budget from the program model. The unit-shift simplification for arbitrary masks, equivalence with physical masked operations, rotations, the backward Python certificate algorithm and the Python code itself are outside Lean. [Audit](Audit.lean).
 
 The bit-selection literature also uses word permutations. Section 5 of [*Minimal indices for predecessor search*](https://hpi.de/friedrich/docs/publications/2015/InCo.pdf) counts word operations for selecting and permuting bits of a word. Here the metric is the exact number of retained symbols under prescribed downward operations and unrestricted prefix computation. The time-expanded graph is a standard device in [flows over time](https://www3.math.tu-berlin.de/combi/MDS/summerschool11-material/flows_over_time_bereinigt.pdf). No priority claim is made.

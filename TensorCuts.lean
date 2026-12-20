@@ -5,4 +5,4 @@ public import TensorCuts.Product
 public import TensorCuts.Uniform
 public import TensorCuts.Attention
 
-public import TensorCuts.Packing
+public import TensorCuts.ShiftBudget

@@ -16,7 +16,7 @@ python retrieval.py
 
 ### How many shifts recover every field?
 
-Count one-word right shifts. Masking, left shifts and all low-prefix-preserving operations are free. **Four shifts are necessary and sufficient** for lossless packing in the example above. Three can recover the whole table on at most 1/16 of uniform inputs. [General formula and certificates](ROUTING.md) · [Lean optimum over nonlinear programs](TensorCuts/Greedy.lean)
+Count one-word right shifts. Masking, left shifts and all low-prefix-preserving operations are free. **Four shifts are necessary and sufficient** for lossless packing in the example above. Three can recover the whole table on at most 1/16 of uniform inputs. [General formula and certificates](ROUTING.md) · [Lean optimum over nonlinear programs](TensorCuts/Greedy.lean) · [Exact joint budget in Lean](TensorCuts/ShiftBudget.lean)
 
 ```sh
 python routing.py nibbles.json --values 6 30 47 50 64 99 170 255

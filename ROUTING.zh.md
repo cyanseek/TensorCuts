@@ -114,6 +114,38 @@ $$
 
 **最少用量。** 有 $k$ 位无约束旁路时，无损要求 $nt\le mB+k$。满足该条件后，令 $D=(nt-mt-k)_+$。若 $0<t<B$，最少右移次数为 $\lceil D/\min(t,\ell)\rceil$，最小总右移距离为 $D$。每次取 $\min(t,\ell)$，只在最后有余数时按余数右移，即可同时达到。若 $t=0$ 或 $t=B$，只要位数够就不需右移。
 
+### Lean 中使用的较短证明
+
+令 $i=h_0$，$j=h_S$，$K=\min(j,B-i)$，$g=\sum g_a$，$r$ 为交叉位总数。下面是另一种证明移动门槛下界的方法。取 $D=\ell$ 或 $D=t$，记 $M$ 为交叉数至少达到 $K$ 的步数。则
+
+$$
+MK\le r,\qquad g\le r+M(D-K)_++(i-j).
+$$
+
+计入 $M$ 的每步损失至多 $(D-K)_+$。其余每步的损失不超过这一步门槛下降的距离。原因是交叉数公式中两侧的局部宽度均至少为 $K$，且 $B-d_a\ge g_a$。将所有下降距离相加即得 $i-j$。对应的 [Lean 计数不等式](TensorCuts/Mixed.lean)同时适用于两种 $D$。
+
+设 $0<m<n$，其余情况要么无输出要么能直接复制。仍取 $x=(\ell-j)_+$ 和 $y=(i-\ell)_+$，有 $i-j\le x+y$。
+
+* 若 $K=j$，取 $D=\ell$。当 $M\ge m$ 时，交叉至少 $mj$ 位，加上末尾的 $m(B-j)$，合计至少 $mB$。否则 $g-r\le(m-1)x+x+y\le mx+(n-m)y$。
+* 若 $K=B-i$，取 $D=t$。当 $M\ge n-m$ 时，交叉至少 $(n-m)(B-i)$ 位，加上端点下界 $mt+mx+(n-m)y$，合计至少 $nt$。否则 $g-r\le(n-m-1)y+x+y\le mx+(n-m)y$。
+
+两种情形中的后一分支，加上端点下界的结果都至少是 $mt+g$。这就证明了三个数的最小值公式。
+
+用 $s$ 限制指令条数，用 $L$ 限制总右移距离。[`shift_budget`](TensorCuts/ShiftBudget.lean) 证明**存在同时满足这两个限制的无损程序**，当且仅当
+
+$$
+nt\le mB+k,\qquad
+nt\le mt+k+L,\qquad
+nt\le mt+k+s\min(t,\ell).
+$$
+
+[`byte_budget`](TensorCuts/ShiftBudget.lean) 给出开头的八字节实例。无旁路时，可行范围恰好是 $s\ge4$ 且 $L\ge16$。若另有三位旁路，最少仍需四次，但总距离可降至 13。
+
+```python
+from routing import high_shifts
+assert high_shifts(8, 4, 8, 4, side_bits=3) == [4, 4, 4, 1]
+```
+
 ## 运行与验证
 
 ```sh
@@ -126,10 +158,10 @@ python -m unittest test_routing
 
 [实例](nibbles.json)中 `wanted` 和 `writable` 是整数掩码列表。`gates` 中每项可以是非负右移距离，也可以是按源位置依次给出目的位置的数组，丢弃某位就填 `null`。证书包括门槛、路径 `[起点, 经过的操作, 终点]` 和旁路传输的源位。端点为 `[字编号, 位置]`，每步为 `[操作编号, 源位置, 目的位置]`，均从零计数。例子解码出掩码后的字节 `[0,16,32,48,64,96,160,240]`。最优布局可以有多种。
 
-[测试](test_routing.py)对 2,480 个小例子同时核对贪心、整数流、门槛动态规划和门槛穷举，对 32,725 个参数组合核对混合距离公式，另检查证书篡改，穷举小编码器的输入。默认实现按位置维护栈，并用位掩码标记非空层。若一个 $B$ 位掩码操作和找到最高非零位各耗一个单位，读完掩码后正反扫描用 $O(U+C+SB)$ 次操作。Python 大整数的实际成本随宽度变化。
+[测试](test_routing.py)对 2,480 个小例子同时核对贪心、整数流、门槛动态规划和门槛穷举，对 32,725 个参数组合核对混合距离公式，对 2,688 组联合预算穷举短序列，另检查证书篡改，穷举小编码器的输入。默认实现按位置维护栈，并用位掩码标记非空层。若一个 $B$ 位掩码操作和找到最高非零位各耗一个单位，读完掩码后正反扫描用 $O(U+C+SB)$ 次操作。Python 大整数的实际成本随宽度变化。
 
 ## 验证范围与前人工作
 
-[Routing.lean](TensorCuts/Routing.lean) 证明有限字母表模型中所有合法程序的成功数上界。[Greedy.lean](TensorCuts/Greedy.lean) 构造同一操作内只读旧数据的程序并证明等号可达。[Packing.lean](TensorCuts/Packing.lean) 定义右移和整字写入，在内核中核对高四位例子及顺序反例。门槛表述、混合距离闭式、与物理掩码操作的对应和 Python 实现按上文证明及测试分别核对。[公理检查](Audit.lean)。
+[Routing.lean](TensorCuts/Routing.lean) 证明有限字母表模型中所有合法程序的成功数上界。[Greedy.lean](TensorCuts/Greedy.lean) 构造同一操作内只读旧数据的程序并证明等号可达。[Packing.lean](TensorCuts/Packing.lean) 定义右移和整字写入，在内核中核对高四位例子及顺序反例。[Threshold.lean](TensorCuts/Threshold.lean) 证明单个整字操作的门槛公式。[ShiftCount.lean](TensorCuts/ShiftCount.lean)、[Mixed.lean](TensorCuts/Mixed.lean) 和 [ShiftBudget.lean](TensorCuts/ShiftBudget.lean) 从程序模型出发，证明逻辑右移的混合距离闭式、旁路条件和指令与总距离联合预算。任意掩码下的一位右移简化公式、物理掩码操作的等价性、循环右移、反向生成证书和 Python 实现本身未在 Lean 形式化。[公理检查](Audit.lean)。
 
 位选择文献中也用到字内置换。[《Minimal indices for predecessor search》](https://hpi.de/friedrich/docs/publications/2015/InCo.pdf) 第五节讨论从一个字选位和换序所需的字操作次数。这里固定向下传输操作，允许自由进行保持低位相等的计算，求能保住的精确符号数。按时间展开的图是[动态流](https://www3.math.tu-berlin.de/combi/MDS/summerschool11-material/flows_over_time_bereinigt.pdf)中的常用方法。本文不作首创声明。

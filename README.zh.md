@@ -16,7 +16,7 @@ python retrieval.py
 
 ### 无损装下所有高位要几次右移？
 
-只计单字右移，掩码、左移及保持低位相等的操作都免费。上例中**至少四次，四次就够**。只用三次时，均匀输入整张表全对的概率至多 1/16。[一般公式与证书](ROUTING.zh.md) · [任意非线性程序的 Lean 最优性证明](TensorCuts/Greedy.lean)
+只计单字右移，掩码、左移及保持低位相等的操作都免费。上例中**至少四次，四次就够**。只用三次时，均匀输入整张表全对的概率至多 1/16。[一般公式与证书](ROUTING.zh.md) · [任意非线性程序的 Lean 最优性证明](TensorCuts/Greedy.lean) · [联合预算的 Lean 证明](TensorCuts/ShiftBudget.lean)
 
 ```sh
 python routing.py nibbles.json --values 6 30 47 50 64 99 170 255

@@ -106,6 +106,37 @@ class Routing(unittest.TestCase):
         self.assertEqual(r.high_capacity(8, 4, 8, 4, [4]*3), 28)
         self.assertEqual(r.high_capacity(8, 4, 8, 4, [7]*4), 20)
 
+    def test_joint_budget(self):
+        # Enumerate all bounded schedules through three instructions and
+        # compare the minimum attainable distances against the criterion.
+        cases = 0
+        for b in range(1, 5):
+            for t, n, m in it.product(range(b+1), range(1, 5), range(3)):
+                wanted = [(1 << b)-(1 << (b-t))]*n
+                writable = [(1 << b)-1]*m
+                opts = []
+                for s in range(4):
+                    for ds in it.product(range(b+1), repeat=s):
+                        f, _ = r.Layout(b, wanted, writable, ds).cut()
+                        opts.append((len(ds), sum(ds), n*t-f))
+                for k in range(4):
+                    ds = r.high_shifts(b, t, n, m, k)
+                    optimum = r.high_budget(b, t, n, m, k)
+                    if ds is not None:
+                        self.assertEqual(len(ds), optimum["shifts"])
+                        self.assertEqual(sum(ds), optimum["total_distance"])
+                        L = r.Layout(b, wanted, writable, ds, k)
+                        self.assertEqual(L.verify(L.greedy())["missing"], 0)
+                    else:
+                        self.assertIsNone(optimum)
+                    for s in range(4):
+                        observed = min((d for c, d, loss in opts if c <= s and loss <= k),
+                                       default=None)
+                        expected = sum(ds) if ds is not None and len(ds) <= s else None
+                        self.assertEqual(observed, expected)
+                        cases += 1
+        self.assertEqual(cases, 2688)
+
     def test_certificate_independence_and_tampering(self):
         L = r.Layout(4, [4]*4, [1, 1], [2, 1], 1)
         good = L.plan()

@@ -347,6 +347,18 @@ def high_budget(bits, top, n, m, side_bits=0):
                 total_distance=missing)
 
 
+def high_shifts(bits, top, n, m, side_bits=0):
+    """An optimal schedule attaining both minima. None means impossible."""
+    budget = high_budget(bits, top, n, m, side_bits)
+    if budget is None:
+        return None
+    if not budget["shifts"]:
+        return []
+    width = min(top, bits-top)
+    whole, rest = divmod(budget["total_distance"], width)
+    return [width]*whole + ([rest] if rest else [])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("layout", type=Path)
