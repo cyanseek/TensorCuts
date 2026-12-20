@@ -401,3 +401,25 @@ import TensorCuts
 #print axioms TensorCuts.Masked.Balanced.uniform_gap
 #print axioms TensorCuts.Masked.Balanced.sharp
 #print axioms TensorCuts.Masked.Balanced.four_bits
+
+#print axioms TensorCuts.Multicut.direction
+#print axioms TensorCuts.Multicut.via_hubs
+#print axioms TensorCuts.Multicut.signed_via
+#print axioms TensorCuts.Multicut.spoke
+#print axioms TensorCuts.Multicut.shift
+#print axioms TensorCuts.Multicut.paired_price
+#print axioms TensorCuts.Multicut.move
+#print axioms TensorCuts.Multicut.placement_iff
+#print axioms TensorCuts.Multicut.sum_four
+#print axioms TensorCuts.Multicut.necessary
+#print axioms TensorCuts.Multicut.equilateral
+#print axioms TensorCuts.Multicut.triple_iff
+#print axioms TensorCuts.Multicut.allocate
+#print axioms TensorCuts.Multicut.patterns_iff
+#print axioms TensorCuts.Multicut.four_banks
+#print axioms TensorCuts.Multicut.missing_direct
+#print axioms TensorCuts.Multicut.cubic
+#print axioms TensorCuts.Multicut.gram_zero
+#print axioms TensorCuts.Multicut.no_planar_triple
+#print axioms TensorCuts.Multicut.plane_fails
+#print axioms TensorCuts.Multicut.space_succeeds

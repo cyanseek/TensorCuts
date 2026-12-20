@@ -58,3 +58,7 @@ public import TensorCuts.Padding
 public import TensorCuts.Balanced
 public import TensorCuts.Lanes
 public import TensorCuts.Staggered
+
+public import TensorCuts.Placement
+public import TensorCuts.ThreeFields
+public import TensorCuts.Plane

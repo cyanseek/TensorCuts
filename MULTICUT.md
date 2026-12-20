@@ -132,3 +132,15 @@ python -m unittest test_multicut
 ```
 
 These computations check the finite price arithmetic and a small rank example. The asymptotic performance difference follows from the proof. The results do not settle arbitrary independent caps, general nonlinear attention, or the precision exponent at growing polynomial bit ratios.
+
+## Machine-checked part of the argument
+
+[Placement.lean](TensorCuts/Placement.lean) proves the two-way placement criterion with arbitrary terminal positions for equal alphabet sizes. It also gives a quantitative version. Write $D_s=\|v_s\|$. For $D_s>\rho_s$ take the first hub at $(D_s-\rho_s)v_s/(kD_s)$ and the other at its negative. The saving in price per bit is at least
+
+$$
+(D_s-\rho_s)^2/k.
+$$
+
+This follows by bounding twice the length of each spoke from a unit vector $u$ by $2-2\langle u,p\rangle+\|p\|^2$, using $(\|u-p\|-1)^2\ge0$, then summing and substituting the proposed hub $p$.
+
+[ThreeFields.lean](TensorCuts/ThreeFields.lean) verifies the strict separation region for the exceptional bank, the missing split limit, and the two successive width allocations. [Plane.lean](TensorCuts/Plane.lean) checks that the planar test fails even at cap one, while three-dimensional placements succeed at $3/2$. Its proof expands the determinant of the Gram matrix of the three unit directions. If all four signed sums had norm greater than one, the determinant would be positive. Three planar vectors have determinant zero. [Audit.lean](Audit.lean) lists the checked declarations. The spectral comparison, shifted crossing identity, amplification, and the general rank-test argument remain written mathematical inputs or proofs.
