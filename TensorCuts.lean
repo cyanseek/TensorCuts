@@ -37,3 +37,6 @@ public import TensorCuts.Divisible
 public import TensorCuts.Volume
 public import TensorCuts.TwoErrors
 public import TensorCuts.QueryBound
+
+public import TensorCuts.Tangent
+public import TensorCuts.BlockGain

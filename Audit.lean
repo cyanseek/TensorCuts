@@ -267,3 +267,22 @@ import TensorCuts
 #print axioms TensorCuts.MatrixBound.cross_gain
 #print axioms TensorCuts.MatrixBound.cross_bound
 #print axioms TensorCuts.MatrixBound.masked_bound
+
+#print axioms TensorCuts.MatrixBound.tangent_volume
+#print axioms TensorCuts.MatrixBound.log_floor
+#print axioms TensorCuts.MatrixBound.gain_le_rank
+#print axioms TensorCuts.MatrixBound.support
+#print axioms TensorCuts.MatrixBound.linear_gain
+#print axioms TensorCuts.MatrixBound.charge_pos
+#print axioms TensorCuts.MatrixBound.budget_nn
+#print axioms TensorCuts.MatrixBound.bit_gain
+#print axioms TensorCuts.MatrixBound.three_bits
+#print axioms TensorCuts.MatrixBound.cut_rank
+#print axioms TensorCuts.MatrixBound.cut_error
+#print axioms TensorCuts.MatrixBound.cut_gain
+#print axioms TensorCuts.MatrixBound.subset_gain
+#print axioms TensorCuts.MatrixBound.block_gain
+#print axioms TensorCuts.MatrixBound.mean_over_translates
+#print axioms TensorCuts.MatrixBound.weighted_gain
+#print axioms TensorCuts.MatrixBound.crossed_gain
+#print axioms TensorCuts.MatrixBound.screen_gain

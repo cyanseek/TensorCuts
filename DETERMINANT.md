@@ -6,6 +6,8 @@ This is a formalization of the determinant argument in [P. Feng, Section 4.3, p.
 
 ## The matrix inequality
 
+[Retaining the decoded rank](GAIN.md) also yields a linear bound even at arbitrarily small gains.
+
 Let $X,U$ be real square matrices of order $N$. Let $S\ge1,M\ge2$ be integers. Assume $SX$ is integral and $U-X$ is entrywise in $M\mathbb Z$. For $0\le a\le1$ with $\|I-U\|_F^2\le a^2N$,
 
 $$
