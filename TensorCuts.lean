@@ -62,3 +62,5 @@ public import TensorCuts.Staggered
 public import TensorCuts.Placement
 public import TensorCuts.ThreeFields
 public import TensorCuts.Plane
+
+public import TensorCuts.Profile

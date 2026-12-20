@@ -12,6 +12,8 @@ $$
 
 The lower bounds use the written arithmetic tensor geometry theorems. The construction uses the integral shifted crossing theorem. We give the reductions and calculations below. Neither the external theorems nor the complete asymptotic argument are formalized here.
 
+[Compare two allocations](PROFILES.md) on the same four splits at exactly $d^2$ total width. One retrieves exactly. For bounded $b/q$ the other has optimal relative error tending to one. For four exponents each at least 1, the sharp threshold is 12 for their sum of squares.
+
 ## Model and baseline
 
 For fixed $k$, set $d=2^n$. Write $z_{i,+}=x_i$ and $z_{i,-}=y_i$ for query and candidate labels from $[d]$. Set $z_s=(z_{i,s_i})_{i=1}^k$ for a sign vector $s$ considered up to global reversal. With allowed signs $B$, define

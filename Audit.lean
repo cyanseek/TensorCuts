@@ -423,3 +423,10 @@ import TensorCuts
 #print axioms TensorCuts.Multicut.no_planar_triple
 #print axioms TensorCuts.Multicut.plane_fails
 #print axioms TensorCuts.Multicut.space_succeeds
+
+#print axioms TensorCuts.Multicut.four_weights
+#print axioms TensorCuts.Multicut.low_energy
+#print axioms TensorCuts.Multicut.profile_iff
+#print axioms TensorCuts.Multicut.split_budget
+#print axioms TensorCuts.Multicut.schedule_iff
+#print axioms TensorCuts.Multicut.alternative
