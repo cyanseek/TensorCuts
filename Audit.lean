@@ -76,3 +76,18 @@ import TensorCuts
 #print axioms TensorCuts.Routing.perfect_iff
 #print axioms TensorCuts.Routing.shift_budget
 #print axioms TensorCuts.Routing.byte_budget
+
+#print axioms TensorCuts.Signals.common_witness
+#print axioms TensorCuts.Signals.respects_grouped
+#print axioms TensorCuts.Signals.masked_agreement_iff
+#print axioms TensorCuts.BalanceGraph.expansion
+#print axioms TensorCuts.BalanceGraph.checked_sound
+#print axioms TensorCuts.BalanceGraph.square_checked
+#print axioms TensorCuts.BalanceGraph.cube_checked
+#print axioms TensorCuts.BalanceGraph.square_and_cube
+#print axioms TensorCuts.BalanceGraph.even_of_full
+#print axioms TensorCuts.BalanceGraph.odd_excess
+#print axioms TensorCuts.BalanceGraph.one_excess
+#print axioms TensorCuts.BalanceGraph.two_fit
+#print axioms TensorCuts.BalanceGraph.three_copies
+#print axioms TensorCuts.BalanceGraph.three_fit

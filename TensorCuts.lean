@@ -6,3 +6,7 @@ public import TensorCuts.Uniform
 public import TensorCuts.Attention
 
 public import TensorCuts.ShiftBudget
+
+public import TensorCuts.Masks
+public import TensorCuts.MassTable
+public import TensorCuts.Replica

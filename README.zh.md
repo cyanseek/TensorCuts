@@ -32,6 +32,15 @@ python coordination.py 4 3 2 1 --signals 2 --agents 3
 
 即便各人可以采用不同的条件策略，[最低相对提升的最优化](TensorCuts/Signals.lean)也精确等价于相同机器上的负载调度。[完整推导与验证范围](COORDINATION.zh.md)还给出总同步率上限和所有三人及以上最优策略的形状。
 
+### 哪些信号允许哪些动作？
+
+两套系统的动作频率和各自可选数都相同。三人、两步时，最优最低同步提升倍数分别为 10,000 和 5,625。[任意长度的精确公式](MASKS.zh.md) · [各人动作掩码的 Lean 证明](TensorCuts/Masks.lean) · [多项式证书](TensorCuts/MassTable.lean)
+
+```sh
+python masked_cycle.py --extra 6 --layout cross --word 2 7
+python masked_cycle.py --extra 6 --layout split --word 2 7
+```
+
 ### 固定公共随机比特
 
 若共享信号必须**等概率**，整除限制会改变答案。五个等概率动作、三个人、三位公平公共比特时，最差动作的条件同步率最优为 563/800。[闭式解及一般阈值判据](UNIFORM.zh.md) · [Lean 上界](TensorCuts/Uniform.lean)
