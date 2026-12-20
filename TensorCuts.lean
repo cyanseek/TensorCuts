@@ -69,3 +69,9 @@ public import TensorCuts.Coupled
 public import TensorCuts.Projection
 
 public import TensorCuts.Dual
+
+public import TensorCuts.Boost
+public import TensorCuts.Cover
+public import TensorCuts.Checksum
+public import TensorCuts.Shortlist
+public import TensorCuts.ListChannels

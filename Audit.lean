@@ -451,3 +451,33 @@ import TensorCuts
 
 #print axioms TensorCuts.Multicut.residual_identity
 #print axioms TensorCuts.Multicut.dual_excludes
+
+#print axioms TensorCuts.Shortlist.word_lt
+#print axioms TensorCuts.Shortlist.half_value
+#print axioms TensorCuts.Shortlist.unique_half
+#print axioms TensorCuts.Shortlist.reach_half
+#print axioms TensorCuts.Shortlist.loss_identity
+#print axioms TensorCuts.Shortlist.paired_gain
+#print axioms TensorCuts.Shortlist.shift_mix
+#print axioms TensorCuts.Shortlist.gain_sum
+#print axioms TensorCuts.Shortlist.many_hits
+#print axioms TensorCuts.Shortlist.fresh_shift
+#print axioms TensorCuts.Shortlist.hit_cover
+#print axioms TensorCuts.Shortlist.half_cover
+#print axioms TensorCuts.Shortlist.same_check
+#print axioms TensorCuts.Shortlist.gate_factor
+#print axioms TensorCuts.Shortlist.exact_collision
+#print axioms TensorCuts.Shortlist.few_collisions
+#print axioms TensorCuts.Shortlist.wrong_count
+#print axioms TensorCuts.Shortlist.cover_mix
+#print axioms TensorCuts.Shortlist.diag_bound
+#print axioms TensorCuts.Shortlist.off_bound
+#print axioms TensorCuts.Shortlist.filter_diag
+#print axioms TensorCuts.Shortlist.filter_wrong
+#print axioms TensorCuts.Shortlist.shortlist_reduction
+#print axioms TensorCuts.Shortlist.translated_side
+#print axioms TensorCuts.Shortlist.expanded_raw
+#print axioms TensorCuts.Shortlist.compile_shift
+#print axioms TensorCuts.Shortlist.amplify
+#print axioms TensorCuts.Shortlist.round_budget
+#print axioms TensorCuts.Shortlist.list_to_lookup

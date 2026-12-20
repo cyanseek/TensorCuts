@@ -14,6 +14,8 @@ The lower bounds use the written arithmetic tensor geometry theorems. The constr
 
 [Compare two allocations](PROFILES.md) on the same four splits at exactly $d^2$ total width. One retrieves exactly. For bounded $b/q$ the other has optimal relative error tending to one. For four exponents each at least 1, the sharp threshold is 12 for their sum of squares.
 
+[Shortlist recall](SHORTLIST.md) is also limited. Use any three splits on three fields, at most $d^{1.8+o(1)}$ products per bank, $d^{o(1)}$ total bits and at most $d^{0.1+o(1)}$ wrong candidates per query on average. Listing nonzero modular scores gives recall at most $d^{-0.05+o(1)}$. [Finite Lean reduction](TensorCuts/ListChannels.lean) · [Build and check the factors](shortlist.py)
+
 ## Model and baseline
 
 For fixed $k$, set $d=2^n$. Write $z_{i,+}=x_i$ and $z_{i,-}=y_i$ for query and candidate labels from $[d]$. Set $z_s=(z_{i,s_i})_{i=1}^k$ for a sign vector $s$ considered up to global reversal. With allowed signs $B$, define

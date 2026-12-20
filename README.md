@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## What is one missing split worth?
 
+[Shortlist recall](SHORTLIST.md) is also limited. Use any three splits on three fields, at most $d^{1.8+o(1)}$ products per bank, $d^{o(1)}$ total bits and at most $d^{0.1+o(1)}$ wrong candidates per query on average. Listing nonzero modular scores gives recall at most $d^{-0.05+o(1)}$. [Finite Lean reduction](TensorCuts/ListChannels.lean) · [Build and check the factors](shortlist.py)
+
 [Independent budgets](COUPLED.md) may go below one. The boundary is sharp whenever two caps agree. With four distinct caps the [checker](coupled.py) gives an allocation, a geometric obstruction or a certificate that neither method decides the case.
 
 [Compare two allocations](PROFILES.md) on the same four splits at exactly $d^2$ total width. One retrieves exactly. For bounded $b/q$ the other has optimal relative error tending to one. For four exponents each at least 1, the sharp threshold is 12 for their sum of squares.
