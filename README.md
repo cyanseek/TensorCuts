@@ -1,0 +1,55 @@
+# TensorCuts
+
+[中文说明](README.zh.md) · [Proof and scope](PROOF.md) · [Lean statements](Audit.lean)
+
+**Can a bank of wrapping integer registers retain enough information to reconstruct a quantized signal?** Count the states that remain when some input bits are fixed. A register can lose several bits at once when its surviving coefficients share a power of two.
+
+For example, take two unsigned 2-bit inputs and store
+
+```text
+z₀ = y mod 2
+z₁ = (2x + y) mod 8
+```
+
+The bank advertises 16 states for 16 input pairs. But for even y, the first register is constant and the second is even. Eight inputs compete for four states. This excludes **every decoder** for the output specification below. Widening just the first register to two bits suffices. [Both claims in Lean](TensorCuts/Repair.lean).
+
+## Check a design
+
+Python 3.10 or later, standard library only.
+
+```sh
+python check.py alias.json
+python -m unittest -v
+```
+
+The example reports a one-bit deficit. The stride exponents are `[0, 1]`, meaning all x and even y. The remaining registers expose at most `[0, 2]` bits. The error test passes in order `[0, 1]`.
+
+Use [alias.json](alias.json) as a template. Inputs start at zero. A tap is the signed integer multiplier on an input before the register wraps. For input widths $b_i$, register widths $w_k$, tap matrix $C$, positive integer scales $D_i$ and signed integer residual matrix $E$, the specification is
+
+$$
+z_k = \left(\sum_j C_{kj} x_j\right)\bmod 2^{w_k},\qquad
+f_i(z) \equiv D_i x_i + \sum_j E_{ij} x_j \pmod{D_i 2^{b_i}}.
+$$
+
+The output must hold for every input. The decoder can be nonlinear and may read all registers. Omit both `scales` and `error` for exact reconstruction with unit scales and zero residual. With the supplied file the target is $(4x+y,4y+2x)$ modulo 16.
+
+* **impossible** gives a box on which the requested outputs separate more inputs than the registers can distinguish. Even changing the decoder cannot fix this.
+* **inconclusive** leaves feasibility open. The search maximizes the capacity deficit first, then tests error separation on one maximizing box. It may miss another useful box. Identical registers can also hide dependencies that the per-register counts miss.
+
+This model covers integer accumulation followed by modular wrap. Saturation, floating-point rounding, data-dependent routing and side information require their own arguments.
+
+## Reproduce the proofs
+
+Use the Lean toolchain in [lean-toolchain](lean-toolchain) with the pinned Mathlib revision. From a fresh checkout with Elan installed, fetch the dependencies and run
+
+```sh
+lake exe cache get
+lake build TensorCuts
+lake env lean Audit.lean
+```
+
+[Separation](TensorCuts/Separation.lean) proves the two-error separation criterion for arbitrary finite encoders. [Registers](TensorCuts/Registers.lean) proves the strided capacity inequality. [Example](TensorCuts/Example.lean) excludes a family for all integer radices greater than one. [Repair](TensorCuts/Repair.lean) proves failure and repair of the small instance. The Python search and its matching reduction have a [written proof](PROOF.md) and independent brute-force tests. Lean checks the mathematical bound and the concrete example.
+
+## Background
+
+The motivating idea in [OpenAI, *Arithmetic tensor geometry*](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) is to keep ordinary size and divisibility separate when comparing a shared index across a cut. Here a digit must survive both a divisible wrap and bounded variation of the ordinary residual. Our finite counting proof does not invoke the preprint's asymptotic comparison theorem. [Related work and precise differences](PROOF.md#related-work).
