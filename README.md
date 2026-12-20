@@ -2,7 +2,15 @@
 
 [中文说明](README.zh.md) · [Register bound](PROOF.md) · [Coordination](COORDINATION.md) · [Lean audit](Audit.lean)
 
-Finite limits on what several outputs can share. Each problem has a mathematical specification, a Python example using only the standard library, and statements checked in Lean.
+Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
+
+## Precision for two-bank modular lookup
+
+With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.214214$ suffices** as the precision exponent, down from the $0.8$ construction listed in [Feng, §20.1](https://arxiv.org/pdf/2612.21913#page=133). Even the worst query's absolute sum error vanishes. The minimum exponent remains open. [Written proof and unequal widths](PRECISION.md) · [Exact finite checks](test_fold.py)
+
+```sh
+python fold.py
+```
 
 ## High-bit retrieval in a softmax head
 

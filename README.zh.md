@@ -2,7 +2,15 @@
 
 [English](README.md) · [寄存器推导](PROOF.md) · [共享信号](COORDINATION.zh.md) · [Lean 公理检查](Audit.lean)
 
-这里研究多个输出共用有限信息时的能力上限。每个问题都给出精确模型、只用标准库的 Python 示例和用 Lean 核验的数学命题。
+这里研究多个输出共用有限信息时的能力上限。各篇列出精确模型和只用标准库的 Python 示例，已形式化的结果附有 Lean 证明。
+
+## 双库模检索需要多少精度？
+
+$q=2$、两路宽度均为 $\lfloor d^{6/5}\rfloor$ 时，**精度指数 $\sqrt2-6/5\approx0.214214$ 已经足够**，低于 [Feng 第 20.1 节](https://arxiv.org/pdf/2612.21913#page=133) 列出的 $0.8$。最差一条查询的绝对误差之和也趋零。最小指数仍待确定。[书面证明与不等宽推广](PRECISION.zh.md) · [有限精确检验](test_fold.py)
+
+```sh
+python fold.py
+```
 
 ## 从 softmax 输出检索高位
 
