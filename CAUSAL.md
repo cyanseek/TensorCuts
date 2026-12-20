@@ -8,7 +8,7 @@ Take the [single crossed bank](FIRST.md) with unsigned modular decoding, $b$ fra
 |---|---|---|
 | $b(d-1)<q$ | $N$ | [First saving](FIRST.md) |
 | $b\ge q$ | $\lfloor(d+1)^2/4\rfloor$ | [Middle.lean](TensorCuts/Middle.lean) |
-| $q=2rb,\ b,r\ge1,\ d+1=(r+1)M+u,\ u\in\{0,1\}$ | $N-\binom M2-u\lfloor M/(r+1)\rfloor$ | [Causal.lean](TensorCuts/Causal.lean) for $u=0$. Written extension below for $u=1$. |
+| $q=2rb,\ b,r\ge1,\ d+1=(r+1)M+u,\ u\in\{0,1\}$ | $N-\binom M2-u\lfloor M/(r+1)\rfloor$ | [Causal.lean](TensorCuts/Causal.lean) for $u=0$, [Padding.lean](TensorCuts/Padding.lean) for $u=1$ |
 
 In particular **every** length is covered for $q=2b$. At $d=16$, the 136 supported queries require exactly 104 products for $q=2b$ and 72 for $q\le b$.
 
@@ -51,7 +51,7 @@ $$
  a,\ M+a,\ \ldots,\ rM+a,\ rM+a+1,\ \ldots,\ rM+a+r,\ (r+1)M.
 $$
 
-The earlier interblock edges of this list have equal residues, unlike the old strictly decreasing interblock transitions. The last edge uses the one remaining residue of the group. Thus all new paths are edge-disjoint and the integer bound is attained.
+The earlier interblock edges of this list have equal residues, unlike the old strictly decreasing interblock transitions. The last edge uses the one remaining residue of the group. Thus all new paths are edge-disjoint and the integer bound is attained. [Extra.lean](TensorCuts/Extra.lean) proves the count and the lower bound. The theorem `TensorCuts.Masked.extra_formula` in [Padding.lean](TensorCuts/Padding.lean) proves the construction and optimality.
 
 ## Reproduce
 

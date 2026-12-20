@@ -8,7 +8,7 @@
 |---|---|---|
 | $b(d-1)<q$ | $N$ | [首次节省](FIRST.zh.md) |
 | $b\ge q$ | $\lfloor(d+1)^2/4\rfloor$ | [Middle.lean](TensorCuts/Middle.lean) |
-| $q=2rb,\ b,r\ge1,\ d+1=(r+1)M+u,\ u\in\{0,1\}$ | $N-\binom M2-u\lfloor M/(r+1)\rfloor$ | $u=0$ 见 [Causal.lean](TensorCuts/Causal.lean)，$u=1$ 见下文书面推广 |
+| $q=2rb,\ b,r\ge1,\ d+1=(r+1)M+u,\ u\in\{0,1\}$ | $N-\binom M2-u\lfloor M/(r+1)\rfloor$ | $u=0$ 见 [Causal.lean](TensorCuts/Causal.lean)，$u=1$ 见 [Padding.lean](TensorCuts/Padding.lean) |
 
 特别地，$q=2b$ 时覆盖**所有长度**。例如 $d=16$ 有 136 条查询，$q=2b$ 时恰需 104 个乘积，$q\le b$ 时恰需 72 个。
 
@@ -51,7 +51,7 @@ $$
  a,\ M+a,\ \ldots,\ rM+a,\ rM+a+1,\ \ldots,\ rM+a+r,\ (r+1)M.
 $$
 
-新增路径的块间边两端余数相等，原路径的块间边余数严格下降。末边使用该组唯一剩余的余数。因此路径之间不共用边，达到取整后的下界。
+新增路径的块间边两端余数相等，原路径的块间边余数严格下降。末边使用该组唯一剩余的余数。因此路径之间不共用边，达到取整后的下界。[Extra.lean](TensorCuts/Extra.lean) 证明计数与下界，[Padding.lean](TensorCuts/Padding.lean) 的 `TensorCuts.Masked.extra_formula` 证明实际构造及最优性。
 
 ## 复查
 

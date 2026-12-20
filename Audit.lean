@@ -351,3 +351,24 @@ import TensorCuts
 #print axioms TensorCuts.Masked.link_injective
 #print axioms TensorCuts.Masked.link_hole
 #print axioms TensorCuts.Masked.triangle_optimal
+
+#print axioms TensorCuts.Masked.vertex_mem
+#print axioms TensorCuts.Masked.extra_mem
+#print axioms TensorCuts.Masked.extra_card
+#print axioms TensorCuts.Masked.within_card
+#print axioms TensorCuts.Masked.serial_lt
+#print axioms TensorCuts.Masked.extra_lower
+#print axioms TensorCuts.Masked.first_bound
+#print axioms TensorCuts.Masked.first_gap
+#print axioms TensorCuts.Masked.first_unique
+#print axioms TensorCuts.Masked.last_fixed
+#print axioms TensorCuts.Masked.reroute_mem
+#print axioms TensorCuts.Masked.bonus_mem
+#print axioms TensorCuts.Masked.reroute_inj
+#print axioms TensorCuts.Masked.bonus_inj
+#print axioms TensorCuts.Masked.separate
+#print axioms TensorCuts.Masked.step_inj
+#print axioms TensorCuts.Masked.step_continuous
+#print axioms TensorCuts.Masked.step_hole
+#print axioms TensorCuts.Masked.extra_upper
+#print axioms TensorCuts.Masked.extra_formula

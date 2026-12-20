@@ -51,3 +51,6 @@ public import TensorCuts.Capacity
 public import TensorCuts.Paths
 public import TensorCuts.Causal
 public import TensorCuts.Middle
+
+public import TensorCuts.Extra
+public import TensorCuts.Padding
