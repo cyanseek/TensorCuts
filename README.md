@@ -4,6 +4,16 @@
 
 Finite limits on what several outputs can share. Each problem has a mathematical specification, a Python example using only the standard library, and statements checked in Lean.
 
+## High-bit retrieval in a softmax head
+
+**Four bytes can hold eight high nibbles. Does the write arithmetic matter?** With fixed binary position keys, eight uniform input bytes and four byte registers, the best random-address accuracy for high-nibble retrieval is **17/32** if each write is an integer polynomial modulo 256. Right-shifting and repacking achieves 1. The difference survives arbitrary decoders.
+
+```sh
+python retrieval.py
+```
+
+[Exact model and proof](RETRIEVAL.md) · [Lean from softmax to 17/32](TensorCuts/Attention.lean) · [Extra information needed](TensorCuts/Side.lean)
+
 ## Coordination with limited shared randomness
 
 **How can several agents agree while keeping the prescribed frequency of every action?** With three agents, action weights 4, 3, 2, 1 and two shared signal values, the best total agreement is 50%. A different strategy raises the rarest action's conditional agreement from 1/36 to 1/25 while total agreement drops to 40%.

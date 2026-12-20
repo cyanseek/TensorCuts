@@ -29,3 +29,21 @@ import TensorCuts
 #print axioms TensorCuts.Signals.symLaw_dominates
 #print axioms TensorCuts.Signals.equiprobable_packing
 #print axioms TensorCuts.Signals.uniform_upper
+
+#print axioms TensorCuts.Retrieval.small_cover
+#print axioms TensorCuts.Retrieval.translation_sum
+#print axioms TensorCuts.Retrieval.uniform_hidden
+#print axioms TensorCuts.Retrieval.linear_hits
+#print axioms TensorCuts.Retrieval.Expr.expansion
+#print axioms TensorCuts.Retrieval.cache_factor
+#print axioms TensorCuts.Retrieval.polynomial_hits
+#print axioms TensorCuts.Retrieval.direct_hits
+#print axioms TensorCuts.Retrieval.polynomial_list
+#print axioms TensorCuts.Retrieval.required_side
+#print axioms TensorCuts.Retrieval.fixed_codebook
+#print axioms TensorCuts.Retrieval.attention_error
+#print axioms TensorCuts.Retrieval.rounded_attention
+#print axioms TensorCuts.Retrieval.query_exact
+#print axioms TensorCuts.Retrieval.attention_hits
+#print axioms TensorCuts.Retrieval.binary_gap
+#print axioms TensorCuts.Retrieval.eight_bytes
