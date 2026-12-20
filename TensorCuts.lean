@@ -27,3 +27,7 @@ public import TensorCuts.Banks
 public import TensorCuts.Induced
 public import TensorCuts.Shell
 public import TensorCuts.Torus
+
+public import TensorCuts.Parity
+public import TensorCuts.Screen
+public import TensorCuts.LiftCert

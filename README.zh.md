@@ -13,6 +13,13 @@ python induced.py
 python fold_induced.py --sparse
 ```
 
+若只保留两个二进制字段内积为奇数的查询，在小数位数相对地址位数次线性增长时，可由文中引用的均匀定理推出整个下界区域仍成立。对单个交叉库，掩码整数代表最小秩上限为 $d^{\tau+o(1)}$、宽度为 $d^a$ 时，选择有利掩码所需的精度指数恰为 $\max(0,2-\tau-a)$。[归约和分界](SCREEN.zh.md) · [奇偶公式的 Lean 证明](TensorCuts/Parity.lean) · [证书核验](TensorCuts/LiftCert.lean)
+
+```sh
+python screen.py --parity 6 --bits 2
+python screen.py --shell --bits 2
+```
+
 ## 双库模检索需要多少精度？
 
 $q=2$、两路宽度均为 $\lfloor d^{6/5}\rfloor$ 时，**精度指数 $\sqrt2-6/5\approx0.214214$ 已经足够**，低于 [Feng 第 20.1 节](https://arxiv.org/pdf/2612.21913#page=133) 列出的 $0.8$。最差一条查询的绝对误差之和也趋零。最小指数仍待确定。[证明与不等宽推广](PRECISION.zh.md) · [有限变换的 Lean 证明](TensorCuts/Banks.lean) · [有限精确检验](test_fold.py)

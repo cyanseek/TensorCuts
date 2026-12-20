@@ -13,6 +13,13 @@ python induced.py
 python fold_induced.py --sparse
 ```
 
+A contrasting law keeps precisely the odd binary inner products. For a sublinear number of fractional bits the entire uniform-query lower-bound region survives, subject to the cited uniform theorem. For a single crossed bank the favorable-mask precision exponent is $\max(0,2-\tau-a)$ at mask lift rank $d^{\tau+o(1)}$ and width $d^a$. [Reduction and sharp tradeoff](SCREEN.md) · [Parity formula in Lean](TensorCuts/Parity.lean) · [Certificate validation](TensorCuts/LiftCert.lean)
+
+```sh
+python screen.py --parity 6 --bits 2
+python screen.py --shell --bits 2
+```
+
 ## Precision for two-bank modular lookup
 
 With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.214214$ suffices** as the precision exponent, down from the $0.8$ construction listed in [Feng, §20.1](https://arxiv.org/pdf/2612.21913#page=133). Even the worst query's absolute sum error vanishes. The minimum exponent remains open. [Proof and unequal widths](PRECISION.md) · [Finite transformation in Lean](TensorCuts/Banks.lean) · [Exact finite checks](test_fold.py)
