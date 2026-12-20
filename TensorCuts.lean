@@ -40,3 +40,9 @@ public import TensorCuts.QueryBound
 
 public import TensorCuts.Tangent
 public import TensorCuts.BlockGain
+
+public import TensorCuts.Levels
+public import TensorCuts.Escape
+public import TensorCuts.Fitting
+public import TensorCuts.Lookup
+public import TensorCuts.Nested

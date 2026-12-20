@@ -4,6 +4,14 @@
 
 这里研究多个输出共用有限信息时的能力上限。各篇列出精确模型和只用标准库的 Python 示例，已形式化的结果附有 Lean 证明。
 
+## 精确检索能否省下第一个乘积？
+
+只用交叉库，长度 $d$ 的因果掩码能省下至少一个乘积，**当且仅当** $b(d-1)\ge q$。任意矩形掩码都有[完整判据](FIRST.zh.md)。[Lean 证明](TensorCuts/Nested.lean) · [构造实际因子](first_saving.py)
+
+```sh
+python first_saving.py
+```
+
 ## 查询接近均匀，检索下界还成立吗？
 
 当联合概率至多为 $C/d^2$ 时，相对零输出的收益至多为 $3C(1+b/q)(m/t+vt)/d$，对**任意** $1\le t\le d$ 成立。[线性收益界与更精确的常数](GAIN.zh.md) · [Lean 证明](TensorCuts/BlockGain.lean) · [计算下界](gain.py)

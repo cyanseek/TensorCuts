@@ -4,6 +4,14 @@
 
 Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
 
+## When can an exact crossed lookup save its first product?
+
+On a causal mask of length $d$, saving even one product is possible **exactly when** $b(d-1)\ge q$. All rectangular masks admit a [complete first-saving test](FIRST.md). [Lean proof](TensorCuts/Nested.lean) · [Construct actual factors](first_saving.py)
+
+```sh
+python first_saving.py
+```
+
 ## Can nearly uniform queries evade a retrieval lower bound?
 
 For joint probabilities bounded by $C/d^2$, the gain over a zero table is at most $3C(1+b/q)(m/t+vt)/d$ for **every** $1\le t\le d$. [Linear gain bound and sharper constant](GAIN.md) · [Lean proof](TensorCuts/BlockGain.lean) · [Calculate a bound](gain.py)
