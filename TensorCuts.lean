@@ -23,3 +23,7 @@ public import TensorCuts.Palette
 
 public import TensorCuts.Fold
 public import TensorCuts.Banks
+
+public import TensorCuts.Induced
+public import TensorCuts.Shell
+public import TensorCuts.Torus
