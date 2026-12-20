@@ -12,6 +12,8 @@ Take the [single crossed bank](FIRST.md) with unsigned modular decoding, $b$ fra
 
 In particular **every** length is covered for $q=2b$. At $d=16$, the 136 supported queries require exactly 104 products for $q=2b$ and 72 for $q\le b$.
 
+[A general construction for even ratios](STAGGERED.md) also covers all lengths for $q=4b$ and bounds the gap independently of $d$ for each $q=2rb$.
+
 ## Lower bound from several cuts
 
 Use vertices $0,\ldots,d$ and identify the query $(i,j)$ with the edge $(i-1,j)$. Its interval contains the time positions $i,\ldots,j$. Equivalently take the strict triangular mask on $d+1$ vertices. The extra empty row and column have no effect by the [supported-matrix reduction](TensorCuts/Lookup.lean).

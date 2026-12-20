@@ -68,6 +68,42 @@ def alternating(d, r):
             yield _chain(nodes)
 
 
+def staggered(d, r):
+    """Construct 2r+1-edge paths in all balanced block partitions.
+
+    The last u blocks have M+1 vertices. In each such block replace
+    the old unit edges with edges to the new vertex. This frees all
+    M unit steps and every transition dropping the residue by one.
+    """
+    s = r + 1
+    m, u = divmod(d+1, s)
+    small = s-u
+
+    def vertex(j, x):
+        return j*m + max(0, j-small) + x
+
+    for x, y in combinations(range(m), 2):
+        nodes = []
+        for j in range(s):
+            end = m if j >= small and y == x+1 else y
+            nodes.extend((vertex(j, x), vertex(j, end)))
+        yield _chain(nodes)
+
+    full, tail = divmod(m, s)
+    for chunk in range(full+1):
+        start = chunk*s
+        width = s if chunk < full else tail
+        count = max(0, width+u-s)
+        for i in range(count):
+            x = start+i
+            nodes = [vertex(j, x) for j in range(small)]
+            for j in range(u):
+                steps = width if j == i else int(j >= count)
+                nodes.extend(vertex(small+j, x+h) for h in range(steps+1))
+                x += steps-1
+            yield _chain(nodes)
+
+
 def design(d, b, q):
     """Return the lower bound and a witness. No optimality claim if they differ."""
     bound = max(lower_details(d, b, q)[0], (d+1)**2//4)
@@ -80,6 +116,8 @@ def design(d, b, q):
         span = (q + b - 1)//b
         r = (span+1)//2
         candidates.append(("alternating", list(alternating(d, r))))
+        if (d+1) % (r+1) > 1:
+            candidates.append(("staggered", list(staggered(d, r))))
         candidates.append(("consecutive", [_chain(list(range(span+2)))]))
     name, chosen = max(candidates, key=lambda x: len(x[1]), default=("direct", []))
     plan = assemble(mask, b, [(c, b) for c in chosen], name)
