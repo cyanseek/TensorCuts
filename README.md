@@ -49,6 +49,15 @@ python masked_cycle.py --extra 6 --layout cross --word 2 7
 python masked_cycle.py --extra 6 --layout split --word 2 7
 ```
 
+### Can longer blocks remove the loss?
+
+The normalized peak overhead either vanishes exponentially or stays bounded away from zero at every length. In two systems with **identical one-step optimal fractional plans**, the overhead after 128 steps is at most 0.001237% in one and exactly 1/3 in the other. [Dichotomy and finite bounds](POWERS.md) · [Lean transport](TensorCuts/Transport.lean) · [Lean reservation estimates](TensorCuts/Reserve.lean)
+
+```sh
+python powers.py forced.json --length 128
+python powers.py locked.json --length 128
+```
+
 ### Fixed public bits
 
 If the shared signal must be **uniform**, arithmetic restrictions change the answer. With five uniform actions, three agents, and three fair public bits, the best worst-action conditional agreement is 563/800. [Exact formula and general threshold test](UNIFORM.md) · [Lean converse](TensorCuts/Uniform.lean)

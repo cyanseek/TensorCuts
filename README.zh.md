@@ -49,6 +49,15 @@ python masked_cycle.py --extra 6 --layout cross --word 2 7
 python masked_cycle.py --extra 6 --layout split --word 2 7
 ```
 
+### 多走几步能消除损失吗？
+
+归一化峰值的超额要么指数趋零，要么每个长度都高于同一个正常数。两套系统的**单步最优分数分配完全相同**，128 步后的峰值超额却分别至多 0.001237% 和恰好 1/3。[二分定理与有限上界](POWERS.zh.md) · [Lean 分数运输](TensorCuts/Transport.lean) · [Lean 前后缀估计](TensorCuts/Reserve.lean)
+
+```sh
+python powers.py forced.json --length 128
+python powers.py locked.json --length 128
+```
+
 ### 固定公共随机比特
 
 若共享信号必须**等概率**，整除限制会改变答案。五个等概率动作、三个人、三位公平公共比特时，最差动作的条件同步率最优为 563/800。[闭式解及一般阈值判据](UNIFORM.zh.md) · [Lean 上界](TensorCuts/Uniform.lean)

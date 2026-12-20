@@ -109,3 +109,17 @@ import TensorCuts
 #print axioms TensorCuts.Completion.lag_tv
 #print axioms TensorCuts.Completion.any_tv
 #print axioms TensorCuts.Completion.causal_tv
+
+#print axioms TensorCuts.Powers.Prices.lower
+#print axioms TensorCuts.Powers.Plan.tensor
+#print axioms TensorCuts.Powers.Prices.tensor
+#print axioms TensorCuts.Powers.fractional_exact
+#print axioms TensorCuts.Powers.cut_prices
+#print axioms TensorCuts.Powers.cut_exact
+#print axioms TensorCuts.Powers.inject_of_plan
+#print axioms TensorCuts.Powers.reserve
+#print axioms TensorCuts.Powers.reserve_light
+#print axioms TensorCuts.Powers.spread
+#print axioms TensorCuts.Powers.spread_strict
+
+#print axioms TensorCuts.Powers.move_total
