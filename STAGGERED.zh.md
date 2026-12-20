@@ -30,7 +30,7 @@ $$
 
 新增路径共 $au+\max(0,h+u-s)$ 条，证得节省数下界。可用 [first_saving.py](first_saving.py) 的稀疏整数算法实际构造全部因子。
 
-例如 $d=16,b=1,q=4$ 时，136 条查询恰需 123 个乘积。$d=25,b=1,q=6$ 时，构造用 308 个，下界为 307，仍差一个。
+例如 $d=16,b=1,q=4$ 时，136 条查询恰需 123 个乘积。$d=25,b=1,q=6$ 时，本族构造用 308 个，与 307 的下界差一个。
 
 ```sh
 python causal.py --d 16 --b 1 --q 4
@@ -38,4 +38,4 @@ python causal.py --d 25 --b 1 --q 6
 python -m unittest test_causal
 ```
 
-一般路径排列目前为书面证明，使用已经形式化的切点定理与路径定理。[测试](test_causal.py)覆盖 $1\le d\le119$、$1\le r\le13$ 的所有路径边，对其中 $d\le12$ 的情形逐项检验实际分数，共 1,547 组路径和 156 组完整分数表。
+[Balanced.lean](TensorCuts/Balanced.lean) 证明下界，[Lanes.lean](TensorCuts/Lanes.lean) 与 [Staggered.lean](TensorCuts/Staggered.lean) 证明一般路径排列和加性误差保证 `uniform_gap`。定理 `four_bits` 给出 $q=4b$ 时所有长度的精确最优值。[测试](test_causal.py)覆盖 $1\le d\le119$、$1\le r\le13$ 的所有路径边，对其中 $d\le12$ 的情形逐项检验实际分数，共 1,547 组路径和 156 组完整分数表。

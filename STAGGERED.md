@@ -30,7 +30,7 @@ We pack edge-disjoint increasing paths of $2s-1$ edges. Each saves one product b
 
 There are $au+\max(0,h+u-s)$ extra paths. This proves the lower bound on savings. All factors can be constructed by the sparse integer procedure in [first_saving.py](first_saving.py).
 
-For $d=16,b=1,q=4$, the 136 queries need exactly 123 products. For $d=25,b=1,q=6$ the construction uses 308 and the lower bound is 307. This last difference expresses an unresolved case.
+For $d=16,b=1,q=4$, the 136 queries need exactly 123 products. For $d=25,b=1,q=6$ the construction uses 308 and the lower bound is 307. The displayed family alone leaves a one-product gap here.
 
 ```sh
 python causal.py --d 16 --b 1 --q 4
@@ -38,4 +38,4 @@ python causal.py --d 25 --b 1 --q 6
 python -m unittest test_causal
 ```
 
-The general path layout here is a written proof using the formal cut and path results. The [tests](test_causal.py) check all path edges for $1\le d\le119$, $1\le r\le13$, and verify every output score for the subgrid $d\le12$. These are 1,547 path systems and 156 full-table checks.
+[Balanced.lean](TensorCuts/Balanced.lean) proves the lower bound. [Lanes.lean](TensorCuts/Lanes.lean) and [Staggered.lean](TensorCuts/Staggered.lean) prove the path layout and the additive guarantee `uniform_gap`. The statement `four_bits` gives exact optimality for every length at $q=4b$. The [tests](test_causal.py) check all path edges for $1\le d\le119$, $1\le r\le13$, and verify every output score for the subgrid $d\le12$. These are 1,547 path systems and 156 full-table checks.
