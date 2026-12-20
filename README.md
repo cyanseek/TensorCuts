@@ -22,6 +22,14 @@ Count one-word right shifts. Masking, left shifts and all low-prefix-preserving 
 python routing.py nibbles.json --values 6 30 47 50 64 99 170 255
 ```
 
+## Completing masked bits in a stream
+
+Can a deterministic rule keep every visible bit and balance the completed words? For independent holes with probability 1/2 and fair visible bits, the best total variation from uniform is **1/4** with immediate output and **$2^{-n-1}$** with one symbol of lookahead. [Proof and local read graphs](ERASURES.md) · [Convex optimality](TensorCuts/ConvexLoad.lean) · [Exact distances in Lean](TensorCuts/Variation.lean)
+
+```sh
+python erasures.py --enumerate "0*1**01*"
+```
+
 ## Coordination with limited shared randomness
 
 **How can several agents agree while keeping the prescribed frequency of every action?** With three agents, action weights 4, 3, 2, 1 and two shared signal values, the best total agreement is 50%. A different strategy raises the rarest action's conditional agreement from 1/36 to 1/25 while total agreement drops to 40%.

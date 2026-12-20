@@ -10,3 +10,5 @@ public import TensorCuts.ShiftBudget
 public import TensorCuts.Masks
 public import TensorCuts.MassTable
 public import TensorCuts.Replica
+
+public import TensorCuts.Variation

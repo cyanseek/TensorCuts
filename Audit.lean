@@ -91,3 +91,21 @@ import TensorCuts
 #print axioms TensorCuts.BalanceGraph.two_fit
 #print axioms TensorCuts.BalanceGraph.three_copies
 #print axioms TensorCuts.BalanceGraph.three_fit
+
+#print axioms TensorCuts.Completion.weight_sum
+#print axioms TensorCuts.Completion.load_sum
+#print axioms TensorCuts.Completion.odd_load
+#print axioms TensorCuts.Completion.child_sum
+#print axioms TensorCuts.Completion.lag_causal
+#print axioms TensorCuts.Completion.closed_valid
+#print axioms TensorCuts.Completion.part_gap
+#print axioms TensorCuts.Completion.nearest
+#print axioms TensorCuts.Completion.trace_load
+#print axioms TensorCuts.Completion.uniform_gap
+#print axioms TensorCuts.Completion.closed_optimal
+#print axioms TensorCuts.Completion.best_children
+#print axioms TensorCuts.Completion.lag_optimal
+#print axioms TensorCuts.Completion.closed_tv
+#print axioms TensorCuts.Completion.lag_tv
+#print axioms TensorCuts.Completion.any_tv
+#print axioms TensorCuts.Completion.causal_tv

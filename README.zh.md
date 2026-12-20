@@ -22,6 +22,14 @@ python retrieval.py
 python routing.py nibbles.json --values 6 30 47 50 64 99 170 255
 ```
 
+## 流式补全缺失位
+
+保留所有已知位，不另加随机数，输出能有多均匀？缺失率一半、已知比特独立公平时，立即输出的最小总变差为 **1/4**，允许前视一位就降至 **$2^{-n-1}$**。[证明与读取图](ERASURES.zh.md) · [凸代价最优性](TensorCuts/ConvexLoad.lean) · [精确距离的 Lean 证明](TensorCuts/Variation.lean)
+
+```sh
+python erasures.py --enumerate "0*1**01*"
+```
+
 ## 共享信号与多方同步
 
 **既要保持每个动作的出现频率，又希望几个决策者同步，能做到多好？** 三人、动作权重 4、3、2、1、两种共享信号时，总同步率最高为 50%。换一种分组能让最稀有动作的条件同步率从 1/36 增至 1/25，总同步率则降至 40%。
