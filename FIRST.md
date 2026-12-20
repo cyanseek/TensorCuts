@@ -20,6 +20,8 @@ Otherwise $n$ products are necessary and sufficient. On the upper triangular mas
 
 ## Why the grid matters
 
+For several infinite families the [causal width formula](CAUSAL.md) also determines the exact number saved.
+
 Use $E$ as both index sets of a matrix $W$ with $W_{(i,l),(k,j)}=X_{ijkl}$. Entry $(p,z)$ is prescribed when $(p_1,z_2)\in E$. On prescribed entries $W$ must read as the identity. All other entries need only satisfy the grid. A bank gives such a matrix of real rank at most $v$. Conversely factor any fitting matrix by its real rank and extend the two factor lists by zeros off $E$. An omitted row or column can never contribute a required one. Thus minimum width equals minimum fitting rank. See [Lookup.lean](TensorCuts/Lookup.lean).
 
 This is related to [index coding and the acyclic induced subgraph bound](https://research.ibm.com/publications/index-coding-with-side-information). The graph has an arc $p\to z$ at an unspecified position. When $b=0$, acyclicity forces full rank by triangularity modulo two. The masks with nested neighborhoods are [chain graphs](https://link.springer.com/article/10.1007/s00453-022-01019-6). With fractional entries a directed path can already allow a saving.

@@ -46,3 +46,8 @@ public import TensorCuts.Escape
 public import TensorCuts.Fitting
 public import TensorCuts.Lookup
 public import TensorCuts.Nested
+
+public import TensorCuts.Capacity
+public import TensorCuts.Paths
+public import TensorCuts.Causal
+public import TensorCuts.Middle

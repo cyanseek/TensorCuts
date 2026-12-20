@@ -6,6 +6,8 @@
 
 ## 精确检索能否省下第一个乘积？
 
+[因果掩码的精确最小宽度](CAUSAL.zh.md)覆盖 $q\le b$ 与 $q=2b$ 时的所有长度，以及更高位数比下的无穷多组参数。长度 16 的 136 条查询在这两种情形下分别恰需 72、104 个乘积。[Lean 证明](TensorCuts/Causal.lean) · [核验构造](causal.py)
+
 只用交叉库，长度 $d$ 的因果掩码能省下至少一个乘积，**当且仅当** $b(d-1)\ge q$。任意矩形掩码都有[完整判据](FIRST.zh.md)。[Lean 证明](TensorCuts/Nested.lean) · [构造实际因子](first_saving.py)
 
 ```sh
