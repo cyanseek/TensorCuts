@@ -139,3 +139,19 @@ import TensorCuts
 #print axioms TensorCuts.Shortcut.no_small
 #print axioms TensorCuts.Shortcut.slow_obstruction
 #print axioms TensorCuts.Shortcut.first_obstruction
+
+#print axioms TensorCuts.Repetition.Realizes.eval
+#print axioms TensorCuts.Repetition.separator
+#print axioms TensorCuts.Repetition.Certificate.supported
+#print axioms TensorCuts.Repetition.of_divisible_product
+#print axioms TensorCuts.Repetition.Certificate.divides
+#print axioms TensorCuts.Repetition.Certificate.padding
+#print axioms TensorCuts.Repetition.Certificate.abundant
+#print axioms TensorCuts.Repetition.Certificate.eventual
+#print axioms TensorCuts.Repetition.excess
+#print axioms TensorCuts.Repetition.matching_of_boundary
+#print axioms TensorCuts.Repetition.crossing_bound
+#print axioms TensorCuts.Repetition.unique_digits
+#print axioms TensorCuts.Repetition.palette_unique
+#print axioms TensorCuts.Repetition.swap_period
+#print axioms TensorCuts.Repetition.period_iff

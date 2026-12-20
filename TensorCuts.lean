@@ -16,3 +16,7 @@ public import TensorCuts.Variation
 public import TensorCuts.Reserve
 
 public import TensorCuts.Obstruction
+
+public import TensorCuts.Period
+public import TensorCuts.Leak
+public import TensorCuts.Palette

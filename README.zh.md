@@ -65,6 +65,15 @@ python shortcut.py uvb
 python shortcut.py uvb --slow
 ```
 
+### 从单步图直接判定长期损失
+
+超额会趋零吗？[有限判据](DECISION.zh.md)结合了整除条件、连通分量大小和部分标签能否同处。下面两例可行份数的最大公约数都为 3。六个辅助字母成环时足够，两个全连接的辅助字母则使每个长度的损失至少为 1/165。[整数证书](replication.py) · [Lean 整除证明](TensorCuts/Period.lean) · [匹配估计](TensorCuts/Leak.lean)
+
+```sh
+python catalyst.py --family 3 --helpers 6 --mode cycle
+python catalyst.py --family 3 --helpers 2
+```
+
 ### 固定公共随机比特
 
 若共享信号必须**等概率**，整除限制会改变答案。五个等概率动作、三个人、三位公平公共比特时，最差动作的条件同步率最优为 563/800。[闭式解及一般阈值判据](UNIFORM.zh.md) · [Lean 上界](TensorCuts/Uniform.lean)

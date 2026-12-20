@@ -65,6 +65,15 @@ python shortcut.py uvb
 python shortcut.py uvb --slow
 ```
 
+### A finite decision from the one-step graph
+
+Does the excess go to zero? The [finite test](DECISION.md) combines divisibility, component sizes and the ability of certain labels to share a bin. The examples below have the same numerical period of 3. Six helpers on a cycle suffice, but two fully connected helpers leave a gap of at least 1/165 at every length. [Integer certificates](replication.py) · [Eventual divisibility in Lean](TensorCuts/Period.lean) · [Matching bound](TensorCuts/Leak.lean)
+
+```sh
+python catalyst.py --family 3 --helpers 6 --mode cycle
+python catalyst.py --family 3 --helpers 2
+```
+
 ### Fixed public bits
 
 If the shared signal must be **uniform**, arithmetic restrictions change the answer. With five uniform actions, three agents, and three fair public bits, the best worst-action conditional agreement is 563/800. [Exact formula and general threshold test](UNIFORM.md) · [Lean converse](TensorCuts/Uniform.lean)

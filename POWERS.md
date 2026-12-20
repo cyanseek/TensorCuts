@@ -43,7 +43,7 @@ Scale $w_i=p_i/A$. Call $H=\{i:w_i=1\}$ the unit actions. Let $T$ be the union o
 * If $T=\varnothing$, convergence is exponential.
 * Otherwise convergence holds exactly when for **some finite $r\ge 0$** the inputs $T^r\times B$ can be packed into $P^r\times Q$ with peak at most 1 and the given coordinatewise eligibility. Each $(x,b)$ weighs $w_b$. This includes the empty residual case. Call such an arrangement a catalyst.
 
-For integer weights in the second case, failure of the condition implies $P_n\ge 1+1/a$ for every $n$. Existence at some $r$ is a structural condition. The `powers.py` bounds do not search unbounded powers.
+For integer weights in the second case, failure of the condition implies $P_n\ge 1+1/a$ for every $n$. Existence at some $r$ is a structural condition. The `powers.py` bounds do not search unbounded powers. [A finite test](DECISION.md) decides the existence condition from the original graph.
 
 ## Lower bound and rounding
 
