@@ -64,3 +64,8 @@ public import TensorCuts.ThreeFields
 public import TensorCuts.Plane
 
 public import TensorCuts.Profile
+
+public import TensorCuts.Coupled
+public import TensorCuts.Projection
+
+public import TensorCuts.Dual

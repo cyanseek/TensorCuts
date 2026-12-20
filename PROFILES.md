@@ -2,6 +2,8 @@
 
 [中文](PROFILES.zh.md) · [Three-field model](MULTICUT.md) · [Lean](TensorCuts/Profile.lean) · [Run the comparison](profiles.py)
 
+[Independent budgets](COUPLED.md) may go below one. The boundary is sharp whenever two caps agree. With four distinct caps the [checker](coupled.py) gives an allocation, a geometric obstruction or a certificate that neither method decides the case.
+
 Use all four splits of three equal fields, in order $+++,\ ++-,\ +-+,\ +--$. Give each of the first three banks $\lfloor d^{r_i}\rfloor$ channels, and put **the remainder of exactly $d^2$ channels** in the last bank. For sufficiently large $d$ this last width has exponent 2.
 
 | Exponents, including the last bank | Sum of squared exponents | Limit at bounded $b/q$ |

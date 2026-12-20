@@ -430,3 +430,24 @@ import TensorCuts
 #print axioms TensorCuts.Multicut.split_budget
 #print axioms TensorCuts.Multicut.schedule_iff
 #print axioms TensorCuts.Multicut.alternative
+
+#print axioms TensorCuts.Multicut.cap_nonneg
+#print axioms TensorCuts.Multicut.cap_lt
+#print axioms TensorCuts.Multicut.fits_iff
+#print axioms TensorCuts.Multicut.two_stage_iff
+#print axioms TensorCuts.Multicut.pair_gap
+#print axioms TensorCuts.Multicut.paired_necessary
+#print axioms TensorCuts.Multicut.equal_capacity
+#print axioms TensorCuts.Multicut.direction_choice
+#print axioms TensorCuts.Multicut.two_equal
+#print axioms TensorCuts.Multicut.exact_alternative
+#print axioms TensorCuts.Multicut.weighted_identity
+#print axioms TensorCuts.Multicut.four_distinct
+#print axioms TensorCuts.Multicut.all_orders_fail
+#print axioms TensorCuts.Multicut.projection_witness
+#print axioms TensorCuts.Multicut.orthogonal_budget
+#print axioms TensorCuts.Multicut.shared_bound
+#print axioms TensorCuts.Multicut.shared_witness
+
+#print axioms TensorCuts.Multicut.residual_identity
+#print axioms TensorCuts.Multicut.dual_excludes

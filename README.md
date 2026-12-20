@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## What is one missing split worth?
 
+[Independent budgets](COUPLED.md) may go below one. The boundary is sharp whenever two caps agree. With four distinct caps the [checker](coupled.py) gives an allocation, a geometric obstruction or a certificate that neither method decides the case.
+
 [Compare two allocations](PROFILES.md) on the same four splits at exactly $d^2$ total width. One retrieves exactly. For bounded $b/q$ the other has optimal relative error tending to one. For four exponents each at least 1, the sharp threshold is 12 for their sum of squares.
 
 For three fields the sharp common width exponent rises from $\sqrt3$ to $2$ when one of four splits is dropped. At total width $\lfloor d^{9/5}\rfloor$, all four allow exact integer lookup for large $d$. With any three the best relative error tends to one for bounded $b/q$. See the [unequal budgets and price proof](MULTICUT.md), including prior results and the external theorems used. A [single table passes all raw submatrix rank tests](RANKTESTS.md) at width $d$ per surviving bank.
