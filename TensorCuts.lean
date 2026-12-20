@@ -20,3 +20,6 @@ public import TensorCuts.Obstruction
 public import TensorCuts.Period
 public import TensorCuts.Leak
 public import TensorCuts.Palette
+
+public import TensorCuts.Fold
+public import TensorCuts.Banks

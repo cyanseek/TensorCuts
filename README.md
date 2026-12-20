@@ -6,7 +6,7 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## Precision for two-bank modular lookup
 
-With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.214214$ suffices** as the precision exponent, down from the $0.8$ construction listed in [Feng, §20.1](https://arxiv.org/pdf/2612.21913#page=133). Even the worst query's absolute sum error vanishes. The minimum exponent remains open. [Written proof and unequal widths](PRECISION.md) · [Exact finite checks](test_fold.py)
+With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.214214$ suffices** as the precision exponent, down from the $0.8$ construction listed in [Feng, §20.1](https://arxiv.org/pdf/2612.21913#page=133). Even the worst query's absolute sum error vanishes. The minimum exponent remains open. [Proof and unequal widths](PRECISION.md) · [Finite transformation in Lean](TensorCuts/Banks.lean) · [Exact finite checks](test_fold.py)
 
 ```sh
 python fold.py

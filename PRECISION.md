@@ -88,6 +88,12 @@ At $d=8$, subset size two, $q=2$, the program checks all 4,096 scores. Widths $(
 
 Both safeguards matter. At $M=H=4$ the digits $(3,0),(0,3)$ have dot product zero but leak $9/4$. Without reducing signed factors first, $(-1,0),(0,1)$ leak $-1/H$, which reads as $M-1/H$.
 
+## Formal verification of the finite transformation
+
+[Fold.lean](TensorCuts/Fold.lean) proves the digit bounds, the exact expansion, aggregation and the fixed unsigned decoder for arbitrary signed factors. [Banks.lean](TensorCuts/Banks.lean) chooses groups within each width cap independently of the queries, constructs separate functions of the permitted pairs, and proves the worst-row and table estimates.
+
+In `TensorCuts.Fold.uniform_compile` the exponent `n` is $L-1$, so the scale is $S=H^n$. For every target entry in $\{0,\ldots,M-1\}$ and input decomposition congruent to it, the decoded **integer numerator** equals $SY+e$. The theorem proves $d^3e\le S$ entrywise, $d\sum_{k,l}e_{ijkl}\le S$ for each query and $d^2\sum_{i,j,k,l}e_{ijkl}^2\le S^2$. Divide by the appropriate powers of $S$ and use $\lVert Y\rVert_F=d$ for lookup. The sufficient hypothesis is exactly $d^3 R(M-1)^2\le H-1$, with $d>1$, $H>1$, $M\mid H$ and enough slots in the two banks. The more general `compile` covers the weaker headroom condition. [Audit commands](Audit.lean) list the checked statements.
+
 ## Scope
 
-This is a written proof. The tests use exact integers and rational numbers. The imported crossing theorem, composition and asymptotic estimates have not been formalized here. The result concerns final-grid modular arithmetic and width. Dense parameter storage, intermediate rounding, softmax normalization, run time and training behavior require separate analysis. The comparison with [Feng, §15.3](https://arxiv.org/pdf/2612.21913#page=106) changes the object packed from singleton diagonal entries to general signed product lists in two distinct pairings.
+The tests use exact integers and rational numbers. The imported crossing theorem and the asymptotic deduction from it are written mathematics outside the Lean check. The result concerns final-grid modular arithmetic and width. Dense parameter storage, intermediate rounding, softmax normalization, run time and training behavior require separate analysis. The comparison with [Feng, §15.3](https://arxiv.org/pdf/2612.21913#page=106) changes the object packed from singleton diagonal entries to general signed product lists in two distinct pairings.

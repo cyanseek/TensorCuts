@@ -6,7 +6,7 @@
 
 ## 双库模检索需要多少精度？
 
-$q=2$、两路宽度均为 $\lfloor d^{6/5}\rfloor$ 时，**精度指数 $\sqrt2-6/5\approx0.214214$ 已经足够**，低于 [Feng 第 20.1 节](https://arxiv.org/pdf/2612.21913#page=133) 列出的 $0.8$。最差一条查询的绝对误差之和也趋零。最小指数仍待确定。[书面证明与不等宽推广](PRECISION.zh.md) · [有限精确检验](test_fold.py)
+$q=2$、两路宽度均为 $\lfloor d^{6/5}\rfloor$ 时，**精度指数 $\sqrt2-6/5\approx0.214214$ 已经足够**，低于 [Feng 第 20.1 节](https://arxiv.org/pdf/2612.21913#page=133) 列出的 $0.8$。最差一条查询的绝对误差之和也趋零。最小指数仍待确定。[证明与不等宽推广](PRECISION.zh.md) · [有限变换的 Lean 证明](TensorCuts/Banks.lean) · [有限精确检验](test_fold.py)
 
 ```sh
 python fold.py

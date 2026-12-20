@@ -155,3 +155,20 @@ import TensorCuts
 #print axioms TensorCuts.Repetition.palette_unique
 #print axioms TensorCuts.Repetition.swap_period
 #print axioms TensorCuts.Repetition.period_iff
+
+#print axioms TensorCuts.Fold.right_bound
+#print axioms TensorCuts.Fold.group_split
+#print axioms TensorCuts.Fold.split
+#print axioms TensorCuts.Fold.decode
+#print axioms TensorCuts.Fold.digit_congr
+#print axioms TensorCuts.Fold.reduce_congr
+#print axioms TensorCuts.Fold.signed_decode
+#print axioms TensorCuts.Fold.groups_exist
+#print axioms TensorCuts.Fold.pair_dot
+#print axioms TensorCuts.Fold.pair_left
+#print axioms TensorCuts.Fold.pair_right
+#print axioms TensorCuts.Fold.two_groups
+#print axioms TensorCuts.Fold.compile
+#print axioms TensorCuts.Fold.row_bound
+#print axioms TensorCuts.Fold.table_bound
+#print axioms TensorCuts.Fold.uniform_compile
