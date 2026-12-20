@@ -123,3 +123,19 @@ import TensorCuts
 #print axioms TensorCuts.Powers.spread_strict
 
 #print axioms TensorCuts.Powers.move_total
+
+#print axioms TensorCuts.Shortcut.forced_pair
+#print axioms TensorCuts.Shortcut.first_balanced
+#print axioms TensorCuts.Shortcut.together_load
+#print axioms TensorCuts.Shortcut.combine_legal
+#print axioms TensorCuts.Shortcut.combine_load
+#print axioms TensorCuts.Shortcut.combine_balanced
+#print axioms TensorCuts.Shortcut.exists_balanced
+#print axioms TensorCuts.Shortcut.binary_optimum
+#print axioms TensorCuts.Shortcut.paid
+#print axioms TensorCuts.Shortcut.price_full
+#print axioms TensorCuts.Shortcut.exclusive
+#print axioms TensorCuts.Shortcut.price_level
+#print axioms TensorCuts.Shortcut.no_small
+#print axioms TensorCuts.Shortcut.slow_obstruction
+#print axioms TensorCuts.Shortcut.first_obstruction

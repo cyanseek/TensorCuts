@@ -58,6 +58,13 @@ python powers.py forced.json --length 128
 python powers.py locked.json --length 128
 ```
 
+Redirect a single edge and even the first two optimal peaks can stay identical. From step three the excess is $13^{-n}$ in one graph and $1/13$ in the other. [Exact solution at every length](SHORTCUT.md) · [Recursive code in Lean](TensorCuts/Binary.lean) · [One-way obstruction in Lean](TensorCuts/Obstruction.lean)
+
+```sh
+python shortcut.py uvb
+python shortcut.py uvb --slow
+```
+
 ### Fixed public bits
 
 If the shared signal must be **uniform**, arithmetic restrictions change the answer. With five uniform actions, three agents, and three fair public bits, the best worst-action conditional agreement is 563/800. [Exact formula and general threshold test](UNIFORM.md) · [Lean converse](TensorCuts/Uniform.lean)

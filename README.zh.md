@@ -58,6 +58,13 @@ python powers.py forced.json --length 128
 python powers.py locked.json --length 128
 ```
 
+只改一条边的去向，连前两步的最优峰值都可以相同。从第三步起，一套系统的超额为 $13^{-n}$，另一套恒为 $1/13$。[每个长度的精确解](SHORTCUT.zh.md) · [Lean 递归编码](TensorCuts/Binary.lean) · [Lean 单向边障碍](TensorCuts/Obstruction.lean)
+
+```sh
+python shortcut.py uvb
+python shortcut.py uvb --slow
+```
+
 ### 固定公共随机比特
 
 若共享信号必须**等概率**，整除限制会改变答案。五个等概率动作、三个人、三位公平公共比特时，最差动作的条件同步率最优为 563/800。[闭式解及一般阈值判据](UNIFORM.zh.md) · [Lean 上界](TensorCuts/Uniform.lean)
