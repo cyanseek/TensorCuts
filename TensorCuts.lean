@@ -120,3 +120,4 @@ public import TensorCuts.ParityBound
 public import TensorCuts.RealSquares
 public import TensorCuts.RealTower
 public import TensorCuts.RealBound
+public import TensorCuts.RealLift

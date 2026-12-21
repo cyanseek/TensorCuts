@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## How many real squares suffice?
 
+[The graded-algebra construction](LIFT.md) saves **more than every fixed power of the logarithm**. For $n\ge32$ two sums of $n$ real squares multiply to a sum of at most $4n^2\,2^{-\sqrt{(\log_2 n)/2}}$ squares of bilinear forms with coefficients in $\{0,1,-1\}$. A fixed exponent below 2 remains open here. [Lean theorem for all sizes](TensorCuts/RealLift.lean) · [Compute a term](real_lift.py)
+
 [A uniform real bound](TOWER.md) uses $O(n^2(\log\log n)^2/(\log n)^2)$ squares of signed bilinear forms. The saving grows faster than the logarithm in the Hurwitz–Radon block bound. The construction allows noncommuting involutions and gives a real parity representation as a corollary. [Lean construction](TensorCuts/RealTower.lean) · [Lean bound for all $n\ge32$](TensorCuts/RealBound.lean) · [Compute individual terms](real_tower.py)
 
 [A real bilinear identity](SQUARES.md) composes two sums of 1,024 squares using 32,768 squares. Each form combines 32 signed monomials. In the specified family of commuting binary shifts with character signs this group size is optimal, even with more inputs. [Lean identity](TensorCuts/RealSquares.lean) · [Generate the forms](real_squares.py) · [Finite obstruction](commuting_limit.py)

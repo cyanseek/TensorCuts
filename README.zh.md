@@ -6,6 +6,8 @@
 
 ## 两个实平方和的乘积要多少项？
 
+[分次代数构造](LIFT.zh.md)使节省幅度**超过任意固定对数幂**。对所有 $n\ge32$，两个各含 $n$ 项的实平方和相乘，至多用 $4n^2\,2^{-\sqrt{(\log_2 n)/2}}$ 个双线性形式的平方，系数只取 $0,1,-1$。固定小于 2 的指数仍待解决。[Lean 一般定理](TensorCuts/RealLift.lean) · [逐项计算](real_lift.py)
+
 [实数域一般上界](TOWER.zh.md)只需 $O(n^2(\log\log n)^2/(\log n)^2)$ 个实双线性形式的平方。相对 Hurwitz–Radon 经典分块，上界之比趋于零。构造允许不可交换的对合，并给出实数奇偶表示推论。[Lean 构造](TensorCuts/RealTower.lean) · [Lean 对所有 $n\ge32$ 的证明](TensorCuts/RealBound.lean) · [复算单项](real_tower.py)
 
 [实双线性恒等式](SQUARES.zh.md)把两个 1024 项实平方和的乘积写成 32768 个平方。每个形式含 32 个带符号单项式。在文中指定的可交换二元平移和特征标符号构造内，输入更大也不能超过 32。[Lean 恒等式](TensorCuts/RealSquares.lean) · [生成公式](real_squares.py) · [上限核验](commuting_limit.py)
