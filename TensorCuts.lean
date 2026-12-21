@@ -118,3 +118,5 @@ public import TensorCuts.Descent
 public import TensorCuts.OddParts
 public import TensorCuts.ParityBound
 public import TensorCuts.RealSquares
+public import TensorCuts.RealTower
+public import TensorCuts.RealBound
