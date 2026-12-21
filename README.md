@@ -4,6 +4,10 @@
 
 Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
 
+## How many real squares suffice?
+
+[A real bilinear identity](SQUARES.md) composes two sums of 1,024 squares using 32,768 squares. Each form combines 32 signed monomials. In the specified family of commuting binary shifts with character signs this group size is optimal, even with more inputs. [Lean identity](TensorCuts/RealSquares.lean) · [Generate the forms](real_squares.py) · [Finite obstruction](commuting_limit.py)
+
 ## How small can a parity representation be?
 
 [Hrubeš's CCC 2024 Problem 1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol300-ccc2024/LIPIcs.CCC.2024.12/LIPIcs.CCC.2024.12.pdf#page=9) asks for exponent $1/2$ over the complex numbers. Assuming the Euclidean price theorem, [a rectangular two-cut reduction](PARITYBOUND.md) forces at least $(\sqrt5-1)/2\approx 0.618034$. It also applies to asymmetric matrices. The note gives a separate error bound under arithmetic tensor geometry. [Lean reduction](TensorCuts/ParityBound.lean) · [Checks](test_parity_bound.py)

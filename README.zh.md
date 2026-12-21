@@ -4,6 +4,10 @@
 
 这里研究多个输出共用有限信息时的能力上限。各篇列出精确模型和只用标准库的 Python 示例，已形式化的结果附有 Lean 证明。
 
+## 两个实平方和的乘积要多少项？
+
+[实双线性恒等式](SQUARES.zh.md)把两个 1024 项实平方和的乘积写成 32768 个平方。每个形式含 32 个带符号单项式。在文中指定的可交换二元平移和特征标符号构造内，输入更大也不能超过 32。[Lean 恒等式](TensorCuts/RealSquares.lean) · [生成公式](real_squares.py) · [上限核验](commuting_limit.py)
+
 ## 奇偶表示的维数能有多小？
 
 [Hrubeš 在 CCC 2024 的第 1 问](https://drops.dagstuhl.de/storage/00lipics/lipics-vol300-ccc2024/LIPIcs.CCC.2024.12/LIPIcs.CCC.2024.12.pdf#page=9)询问复数域上能否达到指数 $1/2$。在欧氏价格定理成立的前提下，[长方形双切分归约](PARITYBOUND.zh.md)给出至少 $(\sqrt5-1)/2\approx 0.618034$ 的下界。非对称矩阵也适用。另用算术张量几何给出误差界。[Lean 归约](TensorCuts/ParityBound.lean) · [检验](test_parity_bound.py)
