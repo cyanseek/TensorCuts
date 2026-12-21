@@ -4,6 +4,8 @@
 
 **Whenever any two of the four exponent caps agree, the boundary is sharp, even with caps below one.** For four different caps we can test both methods exactly and report when neither decides the problem.
 
+[Crossing internal edges again](RECROSS.md) resolves a profile beyond both tests here, $(2.6,1.705,1.4,0)$, with no fourth bank. The label `open` below refers only to the two methods compared in this note.
+
 Use [three equal fields](MULTICUT.md) of size $d=2^n$. Write $a,b,c,e$ for the width exponent caps on $+++,\ ++-,\ +-+,\ +--$. The first bank may use $d^{a+o(1)}$ products and likewise for the others. An exponent of zero still permits subpolynomial width. Attainment at a boundary refers to exponents, with no guarantee for the exact rounded powers.
 
 | Exponent caps | Conclusion |

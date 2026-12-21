@@ -92,3 +92,11 @@ public import TensorCuts.BandBudget
 public import TensorCuts.Centered
 public import TensorCuts.OneBit
 public import TensorCuts.WideGain
+
+public import TensorCuts.Recross
+public import TensorCuts.CutFactors
+public import TensorCuts.ForkIdentity
+public import TensorCuts.WireStep
+public import TensorCuts.ValidPlan
+public import TensorCuts.ThreeBanks
+public import TensorCuts.WholeWidths

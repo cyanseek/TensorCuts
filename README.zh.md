@@ -20,7 +20,10 @@
 
 只做矩阵秩检查会漏掉什么？三路每路仅宽 $d$ 时，[同一组参数](RANKTESTS.zh.md)就能通过原始分数的全部坐标子矩阵秩测试。
 
+**两阶段交叉会漏掉可行方案。** [继续交叉内部连线](RECROSS.zh.md)后，只用三路，指数分别为 $2.6,1.705,1.4$，对所有充分大的整数字母表都能在向下取整的预算内精确检索。两阶段需要第二路至少为 $\sqrt{2.92}\approx1.708801$。以两线整数交叉定理为前提，[Lean 证明](TensorCuts/WholeWidths.lean)覆盖六次交叉、七个切分、实际因子和取整。
+
 ```sh
+python recross.py
 python gain_rate.py
 python finite_rate.py
 python coupled.py
