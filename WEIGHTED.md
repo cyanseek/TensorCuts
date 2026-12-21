@@ -6,6 +6,8 @@ Consider three fields of $d$ labels each. Allow any three of the four splits, at
 
 A subsequent softmax changes the problem. Multiplying $-\sum_i(x_i-y_i)^2$ by a sufficiently large inverse temperature before softmax makes success tend to one. We count product channels, excluding table storage and runtime.
 
+[The squared-error rate for arbitrary readouts](RATE.md) also handles sign cancellation with a single integer bit, covering $q\ge1$.
+
 ## General bound
 
 Use the [multiple-split retrieval model](MULTICUT.md). The target $Y$ is the identity of order $N=d^k$. Raw scores $X$ lie on $2^{-b}\mathbb Z$ and the readout satisfies $U-X\in2^q\mathbb Z$ entrywise. Suppose $q\ge1$ and $1+b/q=d^{o(1)}$, with width exponent caps $\rho_s$. Define

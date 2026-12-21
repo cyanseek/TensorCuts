@@ -81,3 +81,14 @@ public import TensorCuts.Tune
 public import TensorCuts.Orbit
 public import TensorCuts.WeightedGate
 public import TensorCuts.WeightedChannels
+
+public import TensorCuts.WrapReward
+public import TensorCuts.Coefficients
+public import TensorCuts.OneMean
+public import TensorCuts.Band
+public import TensorCuts.BandChannels
+public import TensorCuts.BandScale
+public import TensorCuts.BandBudget
+public import TensorCuts.Centered
+public import TensorCuts.OneBit
+public import TensorCuts.WideGain

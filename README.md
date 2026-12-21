@@ -6,15 +6,25 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## What is one missing split worth?
 
-For [dense probabilities](WEIGHTED.md) on three fields with three banks of $d^{1.8+o(1)}$ products each, average sampling success is at most $d^{-0.1+o(1)}$. This assumes direct modular probability output and $1+b/q=d^{o(1)}$. [Precision-preserving Lean reduction](TensorCuts/WeightedChannels.lean) · [Rational check](weighted.py)
+A query and a candidate address each have three fields of size $d=2^n$. Each product sees one endpoint of each pair on each side, giving four possible splits. [Dropping any one](MULTICUT.md) raises the critical common width exponent for exact lookup from $\sqrt3$ to 2. At the same total width $\lfloor d^{9/5}\rfloor$, all four allow exact integer lookup for large $d$. Any three face the following bounds.
 
-[Shortlist recall](SHORTLIST.md) is also limited. Use any three splits on three fields, at most $d^{1.8+o(1)}$ products per bank, $d^{o(1)}$ total bits and at most $d^{0.1+o(1)}$ wrong candidates per query on average. Listing nonzero modular scores gives recall at most $d^{-0.05+o(1)}$. [Finite Lean reduction](TensorCuts/ListChannels.lean) · [Build and check the factors](shortlist.py)
+| Metric | Upper bound with any three | Exact table with four | Checks |
+|---|---:|---:|---|
+| [Squared-error gain over zero](RATE.md) | $d^{-0.2+o(1)}$ | 1 | [One-bit Lean](TensorCuts/OneBit.lean) · [More bits](TensorCuts/WideGain.lean) · [Finite bound](finite_rate.py) |
+| [Sampling success from direct probabilities](WEIGHTED.md) | $d^{-0.1+o(1)}$ | 1 | [Lean](TensorCuts/WeightedChannels.lean) · [Check](weighted.py) |
+| [Recall of nonzero candidate lists](SHORTLIST.md) | $d^{-0.05+o(1)}$ | 1 | [Lean](TensorCuts/ListChannels.lean) · [Actual factors](shortlist.py) |
 
-[Independent budgets](COUPLED.md) may go below one. The boundary is sharp whenever two caps agree. With four distinct caps the [checker](coupled.py) gives an allocation, a geometric obstruction or a certificate that neither method decides the case.
+The first two rows assume $1+b/q=d^{o(1)}$ for $b$ fractional bits and $q\ge1$ integer bits. The last assumes $b+q=d^{o(1)}$ and at most $d^{0.1+o(1)}$ wrong candidates per row on average. Lists use the support of the modular scores directly. An extra softmax or top-k operation changes the model. See [external inputs and prior bounds](MULTICUT.md). Lean covers the finite reductions. The asymptotic conclusions rely on the cited spectral theorems.
 
-[Compare two allocations](PROFILES.md) on the same four splits at exactly $d^2$ total width. One retrieves exactly. For bounded $b/q$ the other has optimal relative error tending to one. For four exponents each at least 1, the sharp threshold is 12 for their sum of squares.
+With all four splits at [exactly the same total width $d^2$](PROFILES.md), one allocation retrieves exactly while another has optimal relative error tending to one for bounded $b/q$. When all exponents are at least 1, the sharp threshold is 12 for their sum of squares. [Independent budgets](COUPLED.md) can go below 1, with a sharp boundary whenever two caps coincide. For four distinct caps the [checker](coupled.py) certifies a construction, a geometric obstruction or failure of both methods.
 
-For three fields the sharp common width exponent rises from $\sqrt3$ to $2$ when one of four splits is dropped. At total width $\lfloor d^{9/5}\rfloor$, all four allow exact integer lookup for large $d$. With any three the best relative error tends to one for bounded $b/q$. See the [unequal budgets and price proof](MULTICUT.md), including prior results and the external theorems used. A [single table passes all raw submatrix rank tests](RANKTESTS.md) at width $d$ per surviving bank.
+What can rank tests miss? At width just $d$ per surviving bank, [one set of factors passes all coordinate-submatrix rank tests](RANKTESTS.md) on the raw scores.
+
+```sh
+python gain_rate.py
+python finite_rate.py
+python coupled.py
+```
 
 ## When can an exact crossed lookup save its first product?
 
