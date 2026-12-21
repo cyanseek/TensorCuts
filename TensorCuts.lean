@@ -75,3 +75,9 @@ public import TensorCuts.Cover
 public import TensorCuts.Checksum
 public import TensorCuts.Shortlist
 public import TensorCuts.ListChannels
+
+public import TensorCuts.Energy
+public import TensorCuts.Tune
+public import TensorCuts.Orbit
+public import TensorCuts.WeightedGate
+public import TensorCuts.WeightedChannels

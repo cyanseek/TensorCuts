@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## What is one missing split worth?
 
+For [dense probabilities](WEIGHTED.md) on three fields with three banks of $d^{1.8+o(1)}$ products each, average sampling success is at most $d^{-0.1+o(1)}$. This assumes direct modular probability output and $1+b/q=d^{o(1)}$. [Precision-preserving Lean reduction](TensorCuts/WeightedChannels.lean) · [Rational check](weighted.py)
+
 [Shortlist recall](SHORTLIST.md) is also limited. Use any three splits on three fields, at most $d^{1.8+o(1)}$ products per bank, $d^{o(1)}$ total bits and at most $d^{0.1+o(1)}$ wrong candidates per query on average. Listing nonzero modular scores gives recall at most $d^{-0.05+o(1)}$. [Finite Lean reduction](TensorCuts/ListChannels.lean) · [Build and check the factors](shortlist.py)
 
 [Independent budgets](COUPLED.md) may go below one. The boundary is sharp whenever two caps agree. With four distinct caps the [checker](coupled.py) gives an allocation, a geometric obstruction or a certificate that neither method decides the case.

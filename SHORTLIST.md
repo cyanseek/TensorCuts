@@ -12,6 +12,8 @@ $$
 
 Allowing all four splits at the same exponent suffices for exact integer retrieval with lists of length one. Neither [all coordinate-submatrix rank tests on the raw scores](RANKTESTS.md) nor fixing one matched field and applying [Feng's two-pairing bound](https://arxiv.org/pdf/2612.21913#page=96) rules out the three-bank budget above.
 
+For [dense probabilities](WEIGHTED.md) on three fields with three banks of $d^{1.8+o(1)}$ products each, average sampling success is at most $d^{-0.1+o(1)}$. This assumes direct modular probability output and $1+b/q=d^{o(1)}$. [Precision-preserving Lean reduction](TensorCuts/WeightedChannels.lean) · [Rational check](weighted.py)
+
 ## Quantities and scope
 
 Use the [multiple-split model](MULTICUT.md) with $d=2^n$ labels per field and fixed field count $k$. There are $N=d^k$ queries and as many addresses. Only the final sum $X$ of separated products must be on the grid $2^{-b}\mathbb Z$. Each bank $s$ has width at most $d^{\rho_s+o(1)}$. For $q\ge1$ and $B=b+q$, a score modulo $2^q$ corresponds to a word $a$ given by $2^bX$ modulo $2^B$. List membership depends only on whether this word is nonzero, regardless of the chosen representatives.
