@@ -1,5 +1,7 @@
 # 第一次失效恰在七维
 
+[指定指数时的全部精确答案](FIXED.zh.md) · [整数求解器](fixed_extremum.py)
+
 [English](EXTREMAL.md) · [固定指数的渐近式](MIXED.zh.md) · [整数复核](test_extremal.py)
 
 设 $V$ 是任意域 $F$ 上交换结合代数的有限维子空间。对正整数 $n$，令 $V^n$ 为 $V$ 中任意 $n$ 个元素的乘积所张成的空间，记

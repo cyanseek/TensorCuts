@@ -6,6 +6,8 @@
 
 ## 同一乘法的两个秩最多能差多少？
 
+[每个指数和维数的精确答案](FIXED.zh.md)给出对任意域都成立的整数公式。当 $n=2$ 且 $\dim V^2=10{,}000$ 时，最大作用秩为 **273,106**。这个公式还给出固定最高次时水平代数 Hilbert 函数一次分量和倒数第二项的全部可能组合。[求极值和取等参数](fixed_extremum.py) · [测试](test_fixed_extremum.py)
+
 [第一次失效恰在七维](EXTREMAL.zh.md)。给定 $h=\dim V^n$，允许 $n$ 变化时，$s=\dim(V/\operatorname{Ann}_V V^n)$ 的最大值在 $h\le6$ 时为 $h$，此后为 $2+\lfloor h^2/8\rfloor$。文中确定了首次取等的指数和取等张量的结构，并求出固定嵌入维数时水平代数 Hilbert 函数倒数第二项的最小值。[整数复核](test_extremal.py)
 
 [任意域上的混合乘积](MIXED.zh.md)确定了 [Bergman 第 23 问](https://math.berkeley.edu/~gbergman/papers/Eggert.pdf#page=16)中不等式最大偏差的主项。对每个固定的 $n\ge2$，给定 $h=\dim V^n$，最大的 $\dim(V/\operatorname{Ann}_V V^n)$ 按 $h^{2-1/n}$ 增长，主项系数有显式公式。$n=2$ 时系数为 $2/(3\sqrt6)$。[复算有限界](mixed_power.py)

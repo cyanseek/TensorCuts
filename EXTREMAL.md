@@ -1,5 +1,7 @@
 # The first failure is at seven
 
+[Exact answer when the exponent is prescribed](FIXED.md) · [Integer solver](fixed_extremum.py)
+
 [中文证明](EXTREMAL.zh.md) · [Fixed exponents](MIXED.md) · [Exact checks](test_extremal.py)
 
 Let $V$ be a finite-dimensional subspace of a commutative associative algebra over any field $F$. For $n\ge1$ let $V^n$ be the span of all products of $n$ elements of $V$. Write

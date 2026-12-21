@@ -1,5 +1,7 @@
 # Bergman 的混合乘积不等式最多相差多少？
 
+[固定每对 $(n,h)$ 的精确公式](FIXED.zh.md)进一步收紧了下文的有限界。
+
 允许 $n$ 变化时的精确最大值、首次取等的指数及取等结构见[第一次失效恰在七维](EXTREMAL.zh.md)。
 
 [English](MIXED.md) · [精确算例](mixed_power.py) · [测试](test_mixed_power.py) · [对幂施加另一种条件](LAYERS.zh.md)

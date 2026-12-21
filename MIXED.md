@@ -1,5 +1,7 @@
 # How far can Bergman’s mixed-power inequality fail?
 
+[The exact formula at every pair $(n,h)$](FIXED.md) sharpens the finite bounds below.
+
 For the exact maximum when $n$ can vary and the first exponent attaining it, see [The first failure is at seven](EXTREMAL.md).
 
 [中文证明](MIXED.zh.md) · [Exact examples](mixed_power.py) · [Tests](test_mixed_power.py) · [A different hypothesis on powers](LAYERS.md)

@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## How large can the gap between two multiplication ranks be?
 
+[Exact answer for every exponent and dimension](FIXED.md) gives an integer formula over every field. At $n=2$ and $\dim V^2=10{,}000$ the maximum action rank is **273,106**. The formula also characterizes the pairs of first and penultimate positive-degree entries of level Hilbert functions at fixed socle degree. [Compute the maximum and a witness](fixed_extremum.py) · [Tests](test_fixed_extremum.py)
+
 [First failure at seven](EXTREMAL.md) gives the exact maximum of $s=\dim(V/\operatorname{Ann}_V V^n)$ at each $h=\dim V^n$ when $n$ may vary. It is $h$ through six and $2+\lfloor h^2/8\rfloor$ thereafter. The proof determines the first exponent attaining the maximum, describes the equality tensors and gives the minimum penultimate entry of a level Hilbert function at prescribed embedding dimension. [Exact checks](test_extremal.py)
 
 [Mixed products over any field](MIXED.md) determines the leading term of the largest possible $\dim(V/\operatorname{Ann}_V V^n)$ at prescribed $h=\dim V^n$ for each fixed $n\ge2$. It grows as $h^{2-1/n}$ with an explicit coefficient. For $n=2$ the coefficient is $2/(3\sqrt6)$. This quantifies the failure of [Bergman’s Question 23](https://math.berkeley.edu/~gbergman/papers/Eggert.pdf#page=16). [Compute finite bounds](mixed_power.py)
