@@ -6,6 +6,8 @@ At width $\lfloor d^{6/5}\rfloor$ per bank and $q=2$, **the sharp fractional-bit
 
 [Feng, §14.1](https://arxiv.org/pdf/2612.21913#page=94) only imposes a grid on the sum. The [original question in §20.1](https://arxiv.org/pdf/2612.21913#page=133) remains open between $\sqrt2-7/5$ and $\sqrt2-6/5$. The result below gives a necessary condition for an improvement in that model. Both banks would have to escape every sufficiently small common denominator, and at least one would have to contain an enormous entry.
 
+A [stronger necessary condition](DESCENT.md) only counts powers of two in denominators. It allows arbitrary real exceptions and bounds the size of a matching they must contain.
+
 ## Statement
 
 Use the [multicut model](MULTICUT.md). A query and a candidate address each have $k$ fields from an alphabet of size $d=2^n$, with $k$ fixed and $N=d^k$. The target $Y$ tests equality in every field. In bank $s$, the signs $s_i$ select one endpoint per field for $\pi^L_s$ and the complementary endpoints for $\pi^R_s$. The same channel $h$ joins the two local factors for all inputs $z$,

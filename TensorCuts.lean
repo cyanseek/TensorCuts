@@ -109,3 +109,9 @@ public import TensorCuts.BankCompiler
 public import TensorCuts.BitBudget
 public import TensorCuts.PackingSide
 public import TensorCuts.MixedPacking
+
+public import TensorCuts.HalfTest
+public import TensorCuts.AdditiveRank
+public import TensorCuts.RowCover
+public import TensorCuts.Descent
+public import TensorCuts.OddParts

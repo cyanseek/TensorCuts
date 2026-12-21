@@ -67,9 +67,12 @@ With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.21421
 
 **If the sum and just one bank are on the grid, the exponent is sharp.** It also governs a bound on pre-reduction magnitudes, even with unlimited real precision. The [two-bank threshold](BANKBITS.md) is $(\rho_1+\gamma_1)^2+(\rho_2+\gamma_2)^2=4$, where each bank independently pays for its magnitude or its common denominator. [Lean converse](TensorCuts/BitBudget.lean) · [Lean construction](TensorCuts/MixedPacking.lean)
 
+**If only the total is on the grid**, any lasting gain below that exponent forces a large matching of [exceptional entries](DESCENT.md) in at least one cut. Arbitrary odd denominator factors are free. A separate integer-relation certificate handles irrational cancellation. [Lean transfer](TensorCuts/Descent.lean) · [Examples](descent.py)
+
 ```sh
 python fold.py
 python bankbits.py
+python descent.py
 ```
 
 ## High-bit retrieval in a softmax head

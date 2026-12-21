@@ -67,9 +67,12 @@ $q=2$、两路宽度均为 $\lfloor d^{6/5}\rfloor$ 时，**精度指数 $\sqrt2
 
 **若总和与任意一路都落在网格上，以上指数恰好最优。** 即使实数精度无限，只限制各路取模前绝对值，临界指数也相同。各路独立选绝对值或公分母计量位数，[两路的精确分界](BANKBITS.zh.md)为 $(\rho_1+\gamma_1)^2+(\rho_2+\gamma_2)^2=4$。[下界归约的 Lean 证明](TensorCuts/BitBudget.lean) · [构造的 Lean 证明](TensorCuts/MixedPacking.lean)
 
+**若只有总和受网格约束**，想在更低指数下保持固定改善，至少一种切分中必须有大量互不同行、互不同列的[异常表项](DESCENT.zh.md)。奇数分母因子不限大小，另有整数关系证书检验无理数抵消。[Lean 归约](TensorCuts/Descent.lean) · [复算](descent.py)
+
 ```sh
 python fold.py
 python bankbits.py
+python descent.py
 ```
 
 ## 从 softmax 输出检索高位
