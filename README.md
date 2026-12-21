@@ -4,6 +4,10 @@
 
 Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
 
+## How small can a parity representation be?
+
+[Hrubeš's CCC 2024 Problem 1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol300-ccc2024/LIPIcs.CCC.2024.12/LIPIcs.CCC.2024.12.pdf#page=9) asks for exponent $1/2$ over the complex numbers. Assuming the Euclidean price theorem, [a rectangular two-cut reduction](PARITYBOUND.md) forces at least $(\sqrt5-1)/2\approx 0.618034$. It also applies to asymmetric matrices. The note gives a separate error bound under arithmetic tensor geometry. [Lean reduction](TensorCuts/ParityBound.lean) · [Checks](test_parity_bound.py)
+
 ## What is one missing split worth?
 
 A query and a candidate address each have three fields of size $d=2^n$. Each product sees one endpoint of each pair on each side, giving four possible splits. [Dropping any one](MULTICUT.md) raises the critical common width exponent for exact lookup from $\sqrt3$ to 2. At the same total width $\lfloor d^{9/5}\rfloor$, all four allow exact integer lookup for large $d$. Any three face the following bounds.

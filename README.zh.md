@@ -4,6 +4,10 @@
 
 这里研究多个输出共用有限信息时的能力上限。各篇列出精确模型和只用标准库的 Python 示例，已形式化的结果附有 Lean 证明。
 
+## 奇偶表示的维数能有多小？
+
+[Hrubeš 在 CCC 2024 的第 1 问](https://drops.dagstuhl.de/storage/00lipics/lipics-vol300-ccc2024/LIPIcs.CCC.2024.12/LIPIcs.CCC.2024.12.pdf#page=9)询问复数域上能否达到指数 $1/2$。在欧氏价格定理成立的前提下，[长方形双切分归约](PARITYBOUND.zh.md)给出至少 $(\sqrt5-1)/2\approx 0.618034$ 的下界。非对称矩阵也适用。另用算术张量几何给出误差界。[Lean 归约](TensorCuts/ParityBound.lean) · [检验](test_parity_bound.py)
+
 ## 三字段检索少一路配对，要付出多少代价？
 
 查询和候选地址各有三个字段，字母表大小为 $d=2^n$。每个乘积的两侧从每对字段中各看一个，共有四种切分。[少掉任意一种](MULTICUT.zh.md)时，精确检索的临界共同宽度指数从 $\sqrt3$ 升到 2。总宽度同为 $\lfloor d^{9/5}\rfloor$ 时，四路对充分大的 $d$ 能用整数精确检索，三路受到下列限制。

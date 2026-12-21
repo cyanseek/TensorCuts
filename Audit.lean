@@ -666,3 +666,15 @@ import TensorCuts
 #print axioms TensorCuts.Recross.Eight.retrieve
 #print axioms TensorCuts.Recross.Eight.from_bases
 #print axioms TensorCuts.Recross.Eight.below_seventeen_tenths
+#print axioms TensorCuts.ParityBound.forward
+#print axioms TensorCuts.ParityBound.backward
+#print axioms TensorCuts.ParityBound.cancel
+#print axioms TensorCuts.ParityBound.self
+#print axioms TensorCuts.ParityBound.bank_entry
+#print axioms TensorCuts.ParityBound.bank_rank
+#print axioms TensorCuts.ParityBound.crossing
+#print axioms TensorCuts.ParityBound.coordinates
+#print axioms TensorCuts.ParityBound.sign_add
+#print axioms TensorCuts.ParityBound.pairing
+#print axioms TensorCuts.ParityBound.even_sets
+#print axioms TensorCuts.ParityBound.exponent

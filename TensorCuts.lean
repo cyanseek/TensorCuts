@@ -116,3 +116,4 @@ public import TensorCuts.AdditiveRank
 public import TensorCuts.RowCover
 public import TensorCuts.Descent
 public import TensorCuts.OddParts
+public import TensorCuts.ParityBound
