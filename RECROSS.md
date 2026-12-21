@@ -7,7 +7,7 @@ Allow the first and third banks $\lfloor d^{2.6}\rfloor$ and $\lfloor d^{1.4}\rf
 | Second exponent | Result |
 |---|---|
 | $1.688$ | Even the optimal relative error tends to one under the precision condition below |
-| $1.700$ | Open |
+| $1.700$ | Feasible by the later [eight-leaf construction](EIGHT.md), which reaches $1.696307$ |
 | $1.705$ | **Exact integer lookup within all three rounded budgets for every sufficiently large integer $d$** |
 | $\sqrt{2.92}\approx1.708801$ | Lowest exponent available to the earlier two-stage schedule, with subpolynomial overhead allowed at equality |
 

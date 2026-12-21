@@ -20,10 +20,11 @@ With all four splits at [exactly the same total width $d^2$](PROFILES.md), one a
 
 What can rank tests miss? At width just $d$ per surviving bank, [one set of factors passes all coordinate-submatrix rank tests](RANKTESTS.md) on the raw scores.
 
-**Two-stage fusion can miss feasible allocations.** By [reusing internal wires](RECROSS.md), three banks with exponents $2.6,1.705,1.4$ suffice for exact integer lookup within the rounded caps for every sufficiently large integer alphabet. Two-stage fusion requires second exponent at least $\sqrt{2.92}\approx1.708801$. Given the two-wire integral crossing theorem, [Lean](TensorCuts/WholeWidths.lean) covers six crossings, seven cuts, actual factors and rounding.
+**The second exponent can go below 1.700.** [Eight leaves](EIGHT.md) achieve $2.6,1.696307,1.4$ for exact integer lookup within the rounded budgets for every sufficiently large integer alphabet. The [earlier seven leaves](RECROSS.md) achieved $1.705$ in the middle. Two-stage fusion requires at least $\sqrt{2.92}\approx1.708801$. Given integral shifted crossing, [Lean](TensorCuts/Eight.lean) verifies the new wiring, factors and rounding. The threshold derived for these eight masks only applies to this construction.
 
 ```sh
 python recross.py
+python eight.py
 python gain_rate.py
 python finite_rate.py
 python coupled.py

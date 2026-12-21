@@ -657,3 +657,12 @@ import TensorCuts
 #print axioms TensorCuts.Change.odd_parts
 #print axioms TensorCuts.Change.sparse
 #print axioms TensorCuts.Change.cover_rank
+#print axioms TensorCuts.Recross.Eight.numeric
+#print axioms TensorCuts.Recross.Eight.wire_layout
+#print axioms TensorCuts.Recross.Eight.rescale
+#print axioms TensorCuts.Recross.Eight.large_edge
+#print axioms TensorCuts.Recross.Eight.factors
+#print axioms TensorCuts.Recross.Eight.absorb_scaled
+#print axioms TensorCuts.Recross.Eight.retrieve
+#print axioms TensorCuts.Recross.Eight.from_bases
+#print axioms TensorCuts.Recross.Eight.below_seventeen_tenths

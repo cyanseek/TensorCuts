@@ -70,7 +70,7 @@ def replace(edges, n, i, j, flip, z):
     return tuple(out)
 
 
-def check(plan=PLAN, limits=None):
+def check(plan=PLAN, limits=None, *, seed=SEED):
     """Return all strictly positive squared slacks and the certified leaves."""
     if limits is None:
         limits = LIMITS
@@ -99,7 +99,7 @@ def check(plan=PLAN, limits=None):
         visit(p.same, replace(edges, n, i, j, False, x), roles + (0, 1))
         visit(p.opposite, replace(edges, n, i, j, True, y), roles + (2, 3))
 
-    visit(plan, SEED, ())
+    visit(plan, seed, ())
     return tuple(slacks), tuple(leaves)
 
 
