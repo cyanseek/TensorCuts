@@ -4,6 +4,12 @@
 
 Finite limits on what several outputs can share. The notes pair mathematical specifications with standard-library Python examples. Links to Lean proofs mark the formalized results.
 
+## How large can the gap between two multiplication ranks be?
+
+[Mixed products over any field](MIXED.md) determines the leading term of the largest possible $\dim(V/\operatorname{Ann}_V V^n)$ at prescribed $h=\dim V^n$ for each fixed $n\ge2$. It grows as $h^{2-1/n}$ with an explicit coefficient. For $n=2$ the coefficient is $2/(3\sqrt6)$. This quantifies the failure of [Bergman’s Question 23](https://math.berkeley.edu/~gbergman/papers/Eggert.pdf#page=16). [Compute finite bounds](mixed_power.py)
+
+[Intermediate powers](LAYERS.md) gives a complementary result for associative algebras over any field. If every nonzero $u$ in $U$ has $u^k\ne0$, then $\dim U^j\ge\dim U$ for $1\le j<k$. Two matrix flattenings give a sharp storage bound for the independent layers of the square-composition construction. Both notes give written proofs.
+
 ## How many real squares suffice?
 
 [The graded-algebra construction](LIFT.md) saves **more than every fixed power of the logarithm**. For $n\ge32$ two sums of $n$ real squares multiply to a sum of at most $4n^2\,2^{-\sqrt{(\log_2 n)/2}}$ squares of bilinear forms with coefficients in $\{0,1,-1\}$. A fixed exponent below 2 remains open here. [Lean theorem for all sizes](TensorCuts/RealLift.lean) · [Compute a term](real_lift.py)
