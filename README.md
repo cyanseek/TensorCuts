@@ -6,6 +6,8 @@ Finite limits on what several outputs can share. The notes pair mathematical spe
 
 ## How large can the gap between two multiplication ranks be?
 
+[First failure at seven](EXTREMAL.md) gives the exact maximum of $s=\dim(V/\operatorname{Ann}_V V^n)$ at each $h=\dim V^n$ when $n$ may vary. It is $h$ through six and $2+\lfloor h^2/8\rfloor$ thereafter. The proof determines the first exponent attaining the maximum, describes the equality tensors and gives the minimum penultimate entry of a level Hilbert function at prescribed embedding dimension. [Exact checks](test_extremal.py)
+
 [Mixed products over any field](MIXED.md) determines the leading term of the largest possible $\dim(V/\operatorname{Ann}_V V^n)$ at prescribed $h=\dim V^n$ for each fixed $n\ge2$. It grows as $h^{2-1/n}$ with an explicit coefficient. For $n=2$ the coefficient is $2/(3\sqrt6)$. This quantifies the failure of [Bergman’s Question 23](https://math.berkeley.edu/~gbergman/papers/Eggert.pdf#page=16). [Compute finite bounds](mixed_power.py)
 
 [Intermediate powers](LAYERS.md) gives a complementary result for associative algebras over any field. If every nonzero $u$ in $U$ has $u^k\ne0$, then $\dim U^j\ge\dim U$ for $1\le j<k$. Two matrix flattenings give a sharp storage bound for the independent layers of the square-composition construction. Both notes give written proofs.

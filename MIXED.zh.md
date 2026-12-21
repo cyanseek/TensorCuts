@@ -1,5 +1,7 @@
 # Bergman 的混合乘积不等式最多相差多少？
 
+允许 $n$ 变化时的精确最大值、首次取等的指数及取等结构见[第一次失效恰在七维](EXTREMAL.zh.md)。
+
 [English](MIXED.md) · [精确算例](mixed_power.py) · [测试](test_mixed_power.py) · [对幂施加另一种条件](LAYERS.zh.md)
 
 固定任意域 $F$ 和整数 $n\ge2$。设 $V$ 是一个交换结合 $F$ 代数的有限维子空间，代数可以没有单位元。记

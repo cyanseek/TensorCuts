@@ -6,6 +6,8 @@
 
 ## 同一乘法的两个秩最多能差多少？
 
+[第一次失效恰在七维](EXTREMAL.zh.md)。给定 $h=\dim V^n$，允许 $n$ 变化时，$s=\dim(V/\operatorname{Ann}_V V^n)$ 的最大值在 $h\le6$ 时为 $h$，此后为 $2+\lfloor h^2/8\rfloor$。文中确定了首次取等的指数和取等张量的结构，并求出固定嵌入维数时水平代数 Hilbert 函数倒数第二项的最小值。[整数复核](test_extremal.py)
+
 [任意域上的混合乘积](MIXED.zh.md)确定了 [Bergman 第 23 问](https://math.berkeley.edu/~gbergman/papers/Eggert.pdf#page=16)中不等式最大偏差的主项。对每个固定的 $n\ge2$，给定 $h=\dim V^n$，最大的 $\dim(V/\operatorname{Ann}_V V^n)$ 按 $h^{2-1/n}$ 增长，主项系数有显式公式。$n=2$ 时系数为 $2/(3\sqrt6)$。[复算有限界](mixed_power.py)
 
 [子空间的中间次幂](LAYERS.zh.md)给出另一种条件下的结论。对任意域的结合代数，如果 $U$ 的每个非零元素的 $k$ 次幂均非零，则 $1\le j<k$ 时均有 $\dim U^j\ge\dim U$。两种矩阵展开的联合限制还给出了实平方和构造中独立分层存储的精确下界。两篇均为书面证明。
