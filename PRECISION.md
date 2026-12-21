@@ -10,6 +10,8 @@ $$
 \sqrt2-7/5\ \le\ \gamma_*\ \le\ \sqrt2-6/5.
 $$
 
+**When the sum and one bank are both on the grid, the upper endpoint is sharp.** [Per-bank converse and necessary conditions in the original model](BANKBITS.md).
+
 The previous sufficient exponent **in that question** is $4/5$ by packing the diagonal in one bank. No priority claim is intended. The proof below uses an existing integral crossing construction and a finite transformation of arbitrary modular product sums. The latter needs no spectral lower bound.
 
 ## Model

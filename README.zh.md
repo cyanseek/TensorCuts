@@ -65,8 +65,11 @@ python screen.py --shell --bits 2
 
 $q=2$、两路宽度均为 $\lfloor d^{6/5}\rfloor$ 时，**精度指数 $\sqrt2-6/5\approx0.214214$ 已经足够**，低于 [Feng 第 20.1 节](https://arxiv.org/pdf/2612.21913#page=133) 列出的 $0.8$。最差一条查询的绝对误差之和也趋零。最小指数仍待确定。[证明与不等宽推广](PRECISION.zh.md) · [有限变换的 Lean 证明](TensorCuts/Banks.lean) · [有限精确检验](test_fold.py)
 
+**若总和与任意一路都落在网格上，以上指数恰好最优。** 即使实数精度无限，只限制各路取模前绝对值，临界指数也相同。各路独立选绝对值或公分母计量位数，[两路的精确分界](BANKBITS.zh.md)为 $(\rho_1+\gamma_1)^2+(\rho_2+\gamma_2)^2=4$。[下界归约的 Lean 证明](TensorCuts/BitBudget.lean) · [构造的 Lean 证明](TensorCuts/MixedPacking.lean)
+
 ```sh
 python fold.py
+python bankbits.py
 ```
 
 ## 从 softmax 输出检索高位

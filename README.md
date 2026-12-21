@@ -65,8 +65,11 @@ python screen.py --shell --bits 2
 
 With $q=2$ and both widths $\lfloor d^{6/5}\rfloor$, **$\sqrt2-6/5\approx0.214214$ suffices** as the precision exponent, down from the $0.8$ construction listed in [Feng, §20.1](https://arxiv.org/pdf/2612.21913#page=133). Even the worst query's absolute sum error vanishes. The minimum exponent remains open. [Proof and unequal widths](PRECISION.md) · [Finite transformation in Lean](TensorCuts/Banks.lean) · [Exact finite checks](test_fold.py)
 
+**If the sum and just one bank are on the grid, the exponent is sharp.** It also governs a bound on pre-reduction magnitudes, even with unlimited real precision. The [two-bank threshold](BANKBITS.md) is $(\rho_1+\gamma_1)^2+(\rho_2+\gamma_2)^2=4$, where each bank independently pays for its magnitude or its common denominator. [Lean converse](TensorCuts/BitBudget.lean) · [Lean construction](TensorCuts/MixedPacking.lean)
+
 ```sh
 python fold.py
+python bankbits.py
 ```
 
 ## High-bit retrieval in a softmax head

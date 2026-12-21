@@ -100,3 +100,12 @@ public import TensorCuts.WireStep
 public import TensorCuts.ValidPlan
 public import TensorCuts.ThreeBanks
 public import TensorCuts.WholeWidths
+
+public import TensorCuts.BankLattice
+public import TensorCuts.BankVolume
+public import TensorCuts.Window
+public import TensorCuts.ResidueBank
+public import TensorCuts.BankCompiler
+public import TensorCuts.BitBudget
+public import TensorCuts.PackingSide
+public import TensorCuts.MixedPacking
